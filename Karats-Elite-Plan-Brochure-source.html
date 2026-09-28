@@ -163,6 +163,9 @@ h2.section{font-family:'Cormorant';font-weight:700;font-size:25pt;line-height:1.
 .wc-rate input{width:11mm;height:5.4mm;border:.6pt solid #c3a9ff;background:#fff;color:#35166e;font:700 9pt 'Jost';text-align:center;outline:none;}
 .wc-rate input:focus{border-color:#5d2fb0;box-shadow:0 0 0 1px #d7c4ff;}
 .wc-rate i{font-style:normal;font-size:8pt;}
+/* html2canvas skips the children of an inline-flex box, so the PDF export draws the
+   pill as a block-level flex box pushed to the right instead. */
+.pdf-export-staging .wc-rate{display:flex;width:max-content;margin-left:auto;}
 .wc-months-head{display:block;margin-top:2mm;color:#6f6490;font-size:5.8pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
 .wait-figures{display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:stretch;gap:3.4mm;margin-top:2.4mm;}
 .wait-figures .wf{padding:3.2mm 3.6mm;border:.6pt solid #d7c4ff;background:#f7f3ff;}
@@ -316,12 +319,12 @@ h2.section{font-family:'Cormorant';font-weight:700;font-size:25pt;line-height:1.
 .answers-page h1{margin-top:2.8mm;color:#35166e;font-family:'Cormorant';font-size:28pt;line-height:.96;}
 .answers-page .answers-intro{max-width:174mm;margin-top:3mm;color:#6a5d85;font-family:'Jost';font-size:8.5pt;line-height:1.45;}
 .smart-answer-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);align-content:stretch;flex:1 1 auto;min-height:0;gap:2.6mm 3.6mm;margin-top:4.5mm;margin-bottom:3mm;}
-.smart-answer{min-height:0;border:.7pt solid #d9c9ff;border-left:3.4pt solid #4c2394;background:#f7f4ff;padding:3mm 3.6mm;}
+.smart-answer{min-height:0;border:.7pt solid #d9c9ff;border-left:3.4pt solid #4c2394;background:#f7f4ff;padding:2.6mm 3.4mm;}
 .smart-answer-head{display:flex;align-items:flex-start;gap:2mm;}
 .smart-answer-no{flex:0 0 auto;color:#7a4fc0;font-family:'Jost';font-size:8pt;font-weight:700;letter-spacing:.12em;line-height:1.2;}
 .smart-answer h3{color:#35166e;font-family:'Cormorant';font-size:13.2pt;line-height:1.08;}
-.smart-answer p{margin-top:1.2mm;color:#6a5d85;font-family:'Jost';font-size:11pt;line-height:1.3;}
-.smart-answer p strong{color:#5d2fb0;font-size:9.4pt;letter-spacing:.055em;text-transform:uppercase;}
+.smart-answer p{margin-top:1.1mm;color:#6a5d85;font-family:'Jost';font-size:10pt;line-height:1.28;}
+.smart-answer p strong{color:#5d2fb0;font-size:8.6pt;letter-spacing:.055em;text-transform:uppercase;}
 body.localized-template .smart-answer p{font-size:10pt;}
 body.localized-template .smart-answer p strong{font-size:8.6pt;}
 .smart-answer .answer-result{margin-top:1.2mm;padding-top:1.2mm;border-top:.6pt solid #d9c9ff;color:#35166e;font-weight:500;}
@@ -1201,14 +1204,14 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     <h1>8 Operational Challenges.<br>8 SMART Answers.</h1>
     <p class="answers-intro">KARATS separates product display from gold ownership. Retailers display reusable silver prototypes, confirm the customer&rsquo;s specifications and purchase gold only against an actual order.</p>
     <div class="smart-answer-grid">
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">01</span><h3>Release Capital from Unsold Inventory</h3></div><p><strong>SMART response</strong> Display reusable gold-plated silver prototypes. Purchase gold only after the customer confirms the order and advance.</p><p class="answer-result"><strong>Result</strong> Less working capital remains locked in unsold gold.</p></article>
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">02</span><h3>Limit Gold-Price Exposure</h3></div><p><strong>SMART response</strong> Confirm the gold rate, purity and weight with the customer, then procure gold promptly against that order.</p><p class="answer-result"><strong>Result</strong> Exposure narrows to the order-to-procurement period.</p></article>
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">03</span><h3>Reduce Security Exposure</h3></div><p><strong>SMART response</strong> Replace most display gold with lower-value silver prototypes and hold gold only for confirmed production.</p><p class="answer-result"><strong>Result</strong> Less bullion value remains exposed at the retail counter.</p></article>
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">04</span><h3>Lower Inventory Holding Costs</h3></div><p><strong>SMART response</strong> Maintain a broad prototype collection instead of an equivalent finished-gold collection.</p><p class="answer-result"><strong>Result</strong> Lower insured inventory value and reduced long-term storage requirements.</p></article>
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">05</span><h3>Control Effective Making Cost</h3></div><p><strong>SMART response</strong> Use confirmed specifications, CAD/CAM workflows and centralised production to reduce speculative manufacturing, remakes and wastage.</p><p class="answer-result"><strong>Result</strong> Manufacturing costs become more controlled and predictable.</p></article>
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">06</span><h3>Expand Designs and Price Options</h3></div><p><strong>SMART response</strong> Present one design in 22KT, 18KT, 9KT, silver and gold-plated silver using the five-price calculator.</p><p class="answer-result"><strong>Result</strong> More designs and budgets without stocking every variation in gold.</p></article>
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">07</span><h3>Respond Faster to New Trends</h3></div><p><strong>SMART response</strong> Refresh lower-cost silver prototypes as preferences change, while producing gold only after selection.</p><p class="answer-result"><strong>Result</strong> Fewer outdated gold designs and faster collection updates.</p></article>
-      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">08</span><h3>Build Customisation into the Order</h3></div><p><strong>SMART response</strong> Finalise stone, purity, weight, size, colour, surface finish and personalisation before production.</p><p class="answer-result"><strong>Result</strong> A customer-approved piece without modifying finished inventory.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">01</span><h3>Capital Blockage &amp; Dead Inventory</h3></div><p><strong>Application</strong> Display gold-plated silver ornaments instead of finished-gold inventory. Purchase gold only after the customer confirms the order and pays the advance.</p><p class="answer-result"><strong>Result</strong> Working capital stays available for growth instead of remaining locked in unsold gold.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">02</span><h3>Gold Price Volatility</h3></div><p><strong>Application</strong> Confirm the customer&rsquo;s design, purity, weight and gold rate before procuring gold for production.</p><p class="answer-result"><strong>Result</strong> Gold-price exposure is limited to the short order-to-production cycle instead of months of inventory holding.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">03</span><h3>Burglary, Theft &amp; Security Risk</h3></div><p><strong>Application</strong> Replace most display gold with gold-plated silver ornaments, keeping only minimal gold inventory required for confirmed orders.</p><p class="answer-result"><strong>Result</strong> Collateral value at the showroom is significantly reduced, lowering theft exposure and insurance requirements.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">04</span><h3>High Inventory Holding Costs</h3></div><p><strong>Application</strong> Maintain an extensive display collection using reusable silver ornaments instead of stocking every design in gold.</p><p class="answer-result"><strong>Result</strong> Insurance, storage, security and inventory carrying costs are substantially reduced.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">05</span><h3>High Making Charges</h3></div><p><strong>Application</strong> Manufacture only against confirmed customer orders using CAD/CAM workflows, standardized production and batch planning.</p><p class="answer-result"><strong>Result</strong> Manufacturing becomes more efficient, reducing wastage, remakes and making-charge costs.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">06</span><h3>Limited Product Range &amp; Price Options</h3></div><p><strong>Application</strong> Offer every design in multiple metal options&mdash;22KT, 18KT, 9KT, 925 Silver and Gold-Plated Silver&mdash;with configurable weight and stones.</p><p class="answer-result"><strong>Result</strong> One design serves multiple budgets without investing in separate gold inventory.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">07</span><h3>Rapidly Changing Market Trends</h3></div><p><strong>Application</strong> Update low-cost display ornaments frequently while manufacturing gold pieces only after customer selection.</p><p class="answer-result"><strong>Result</strong> Retailers stay current with trends without accumulating outdated gold inventory.</p></article>
+      <article class="smart-answer"><div class="smart-answer-head"><span class="smart-answer-no">08</span><h3>Limited Customisation Flexibility</h3></div><p><strong>Application</strong> Allow customers to customise purity, weight, stones, size, colour, finish and personalisation before manufacturing begins.</p><p class="answer-result"><strong>Result</strong> Every ornament is produced to customer specifications without modifying finished inventory.</p></article>
     </div>
   </div>
 
@@ -1475,24 +1478,76 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     renderMetalPriceCalculator(v);
     try{localStorage.setItem('karatsBrochureCalculatorValues',JSON.stringify(v))}catch(e){}
   }
+  // Cloning a page keeps what was typed into an input but resets a select to its
+  // default option, and html2canvas clones the page again, so the presenter's
+  // choices are written into attributes as well as properties.
+  function copyFormState(from,to){
+    const targets=to.querySelectorAll('input,select,textarea');
+    from.querySelectorAll('input,select,textarea').forEach((field,index)=>{
+      const copy=targets[index];if(!copy)return;
+      if(field.tagName==='SELECT')Array.from(copy.options).forEach((option,i)=>{option.selected=i===field.selectedIndex;option.toggleAttribute('selected',i===field.selectedIndex)});
+      else if(field.type==='checkbox'||field.type==='radio'){copy.checked=field.checked;copy.toggleAttribute('checked',field.checked)}
+      else if(field.tagName==='TEXTAREA'){copy.value=field.value;copy.textContent=field.value}
+      else{copy.value=field.value;copy.setAttribute('value',field.value)}
+    });
+  }
+  // Off-screen calculators drawn for the PDF announce whatever they loaded from
+  // storage; those messages must not overwrite the presenter's live values.
+  const pdfExportWindows=new Set();
+  // A live calculator slide is drawn from a fresh A4-sized copy seeded with the
+  // presenter's current values, so the PDF carries the figures the deck shows.
+  async function renderCalculatorPage(mode){
+    const frame=document.createElement('iframe');frame.setAttribute('aria-hidden','true');frame.tabIndex=-1;
+    frame.style.cssText='position:fixed;left:-12000px;top:0;width:210mm;height:297mm;border:0;background:#f7f4ff;z-index:-1;';
+    frame.src=`Karats-Smart-Capital-Calculator.html?embed=${mode}&lang=${calculatorLanguage()}`;
+    const loaded=new Promise((resolve,reject)=>{frame.addEventListener('load',resolve,{once:true});frame.addEventListener('error',reject,{once:true})});
+    document.body.appendChild(frame);pdfExportWindows.add(frame.contentWindow);
+    try{
+      await loaded;
+      const view=frame.contentWindow,doc=frame.contentDocument;
+      // Dispatched rather than posted, so the calculator has redrawn before it is read.
+      view.dispatchEvent(new view.MessageEvent('message',{data:{type:'karats-set-values',values:latestCalculatorValues}}));
+      // html2canvas draws a range input as an empty text box, so each slider in this
+      // copy is swapped for a drawn track of the same size before it is captured.
+      doc.querySelectorAll('input[type=range]').forEach(range=>{
+        const box=range.getBoundingClientRect();if(!box.width)return;
+        const min=Number(range.min)||0,max=Number(range.max)||100,share=Math.min(1,Math.max(0,(Number(range.value)-min)/((max-min)||1)));
+        const accent=view.getComputedStyle(range).accentColor,color=accent&&accent!=='auto'?accent:'#4c2394',at=`calc(${share*100}% - ${share*16}px)`;
+        const drawn=doc.createElement('span');drawn.style.cssText=`position:relative;display:inline-block;flex:0 0 ${box.width}px;width:${box.width}px;height:${box.height}px;min-width:0;`;
+        drawn.innerHTML=`<span style="position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:2px;background:#ddd2f3"></span><span style="position:absolute;left:0;top:50%;width:${share*100}%;height:4px;margin-top:-2px;border-radius:2px;background:${color}"></span><span style="position:absolute;top:50%;left:${at};width:16px;height:16px;margin-top:-8px;border-radius:50%;background:${color}"></span>`;
+        range.replaceWith(drawn);
+      });
+      if(doc.fonts&&doc.fonts.ready)await doc.fonts.ready;
+      await new Promise(resolve=>view.requestAnimationFrame(()=>view.requestAnimationFrame(resolve)));
+      const width=frame.clientWidth,height=frame.clientHeight;
+      return await html2canvas(doc.documentElement,{scale:2,backgroundColor:'#f7f4ff',logging:false,useCORS:true,allowTaint:true,width,height,windowWidth:width,windowHeight:height});
+    }finally{frame.remove()}
+  }
   async function downloadBrochurePdf(){
     if(typeof html2canvas!=='function'||!window.jspdf||!window.jspdf.jsPDF){alert('The local PDF exporter could not be loaded. Please refresh the page and try again.');return}
     applyCalculatorValues(latestCalculatorValues);downloadPdf.disabled=true;const originalLabel=downloadPdfLabel.textContent;
-    const staging=document.createElement('div');staging.style.cssText='position:fixed;left:-12000px;top:0;width:210mm;background:#fcfbff;z-index:-1;';
+    const staging=document.createElement('div');staging.className='pdf-export-staging';staging.style.cssText='position:fixed;left:-12000px;top:0;width:210mm;background:#fcfbff;z-index:-1;';
     if(document.body.classList.contains('localized-template'))staging.style.fontFamily="'Nirmala UI','Kartika','Segoe UI',Arial,sans-serif";
     document.body.appendChild(staging);
     try{
       if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      // The PDF follows the presentation, live calculator slides included, in deck order.
+      ensureCalculatorSlides();const exportPages=deckSlides.slice();
       const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
-      for(let index=0;index<originalPages.length;index++){
-        downloadPdfLabel.textContent=`Preparing ${index+1}/${originalPages.length}`;
-        const clone=originalPages[index].cloneNode(true);clone.classList.remove('presentation-active');clone.removeAttribute('contenteditable');
-        clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
-        clone.style.setProperty('display','block','important');clone.style.setProperty('position','relative','important');clone.style.setProperty('left','auto','important');clone.style.setProperty('top','auto','important');clone.style.setProperty('transform','none','important');clone.style.setProperty('box-shadow','none','important');clone.style.setProperty('width','210mm','important');clone.style.setProperty('height','297mm','important');
-        clone.querySelectorAll('.pagetag,.page-no-dark').forEach(el=>el.style.setProperty('display','block','important'));
-        staging.appendChild(clone);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-        const canvas=await html2canvas(clone,{scale:2,backgroundColor:'#fcfbff',logging:false,useCORS:true,allowTaint:true,width:clone.offsetWidth,height:clone.offsetHeight,windowWidth:clone.offsetWidth,windowHeight:clone.offsetHeight});
-        const image=canvas.toDataURL('image/jpeg',.94);if(index>0)pdf.addPage('a4','portrait');pdf.addImage(image,'JPEG',0,0,210,297,undefined,'FAST');clone.remove();
+      for(let index=0;index<exportPages.length;index++){
+        downloadPdfLabel.textContent=`Preparing ${index+1}/${exportPages.length}`;
+        const source=exportPages[index];let canvas;
+        if(source.dataset.calculatorPage)canvas=await renderCalculatorPage(source.dataset.calculatorPage);
+        else{
+          const clone=source.cloneNode(true);clone.classList.remove('presentation-active');clone.removeAttribute('contenteditable');copyFormState(source,clone);
+          clone.querySelectorAll('[contenteditable]').forEach(el=>el.removeAttribute('contenteditable'));
+          clone.style.setProperty('display','block','important');clone.style.setProperty('position','relative','important');clone.style.setProperty('left','auto','important');clone.style.setProperty('top','auto','important');clone.style.setProperty('transform','none','important');clone.style.setProperty('box-shadow','none','important');clone.style.setProperty('width','210mm','important');clone.style.setProperty('height','297mm','important');
+          clone.querySelectorAll('.pagetag,.page-no-dark').forEach(el=>el.style.setProperty('display','block','important'));
+          staging.appendChild(clone);await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+          canvas=await html2canvas(clone,{scale:2,backgroundColor:'#fcfbff',logging:false,useCORS:true,allowTaint:true,width:clone.offsetWidth,height:clone.offsetHeight,windowWidth:clone.offsetWidth,windowHeight:clone.offsetHeight});
+          clone.remove();
+        }
+        const image=canvas.toDataURL('image/jpeg',.94);if(index>0)pdf.addPage('a4','portrait');pdf.addImage(image,'JPEG',0,0,210,297,undefined,'FAST');
       }
       const safeName=(templateName(activeLanguage)||'English').replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');pdf.save(`KARATS-SMART-Brochure-${safeName||'Language'}.pdf`);
     }catch(error){console.error(error);alert('The PDF could not be generated. Please refresh the page and try again.')}finally{staging.remove();downloadPdf.disabled=false;downloadPdfLabel.textContent=originalLabel}
@@ -1635,7 +1690,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     else if(document.body.classList.contains('presentation-deck'))exitPresentationDeck();
   });
   window.addEventListener('message',event=>{
-    if(!event.data)return;
+    if(!event.data||pdfExportWindows.has(event.source))return;
     if(event.data.type==='karats-deck-key'){if(event.data.key==='ArrowRight'||event.data.key==='PageDown')showSlide(currentSlide+1);if(event.data.key==='ArrowLeft'||event.data.key==='PageUp')showSlide(currentSlide-1);if(event.data.key==='Escape'&&document.body.classList.contains('presentation-expanded'))collapsePresentationDeck();return}
     if(event.data.type!=='karats-calculator-values')return;
     const sourceFrame=Array.from(document.querySelectorAll('.calculator-presentation-page iframe')).find(frame=>frame.contentWindow===event.source);
