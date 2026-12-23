@@ -6,12 +6,14 @@ An online/offline team sales workspace around the existing KARATS presentation a
 
 Requires Node.js 22.x — see `.nvmrc`. The version is pinned rather than left open so local, CI and Vercel all run the same runtime; `node:sqlite` is still experimental and its behaviour can change between majors. No runtime packages or build step are required.
 
-1. Double-click **Start KARATS App.bat**, or run `npm start` in this folder. While editing files in `server/`, run `npm run dev` instead — it restarts the server on change. Front-end edits under `app/` never need a restart, only a browser refresh.
+1. Double-click **Start KARATS App.bat**, or run `npm start` in this folder. While editing files in `server/`, run `npm run dev` to restart the server on change. On localhost, the open presentation and calculator reload automatically after front-end edits. A reload waits while you are editing a field, using a dialog, exporting a PDF, or in full-screen mode.
 2. Open **http://localhost:4173**. Keep the server terminal running.
 3. Create the single administrator account in the browser. Initial local account creation is available only on localhost, before any accounts exist.
 4. Open **Employee management**, then use **Onboard staff** to register employees. Each staff member receives a separate login; the application never creates a second administrator.
 
 Alternatively run `npm run create-admin` in an interactive terminal to create an administrator. The password is entered without echo. There are no default accounts or passwords.
+
+To reset the local administrator's sign-in email and password, run `node server/create-admin.mjs --reset` in an interactive terminal from this folder. The prompt hides the new password and asks you to confirm it. Resetting signs out existing administrator sessions and preserves the administrator's lead assignments.
 
 **Open KARATS Elite Plan.bat** still opens the original standalone presentation. It does not start the team app.
 

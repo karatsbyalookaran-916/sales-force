@@ -233,9 +233,12 @@ async function login(event) {
   try {
     const credentials = Object.fromEntries(new FormData(event.target));
     await locked(async () => {
-      if (state?.queue.length && state.user.email.toLowerCase() !== credentials.email.trim().toLowerCase()) throw new Error('Sign in to ' + state.user.email + ' first to sync pending changes before switching accounts.');
       if (setupAvailable) { await api('setup', credentials); setupAvailable = false; configureLogin(); }
       const { user } = await api('login', credentials);
+      if (state?.queue.length && state.user.id !== user.id) {
+        await api('logout', {});
+        throw new Error('Sign in to the account that saved these changes before switching accounts.');
+      }
       if (state?.user.id !== user.id) state = { user, users: [user], leads: [], queue: [], conflicts: {} };
       state.user = user; state.offlineUntil = Date.now() + 7 * 86400000; await save();
     });

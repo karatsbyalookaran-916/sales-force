@@ -1460,7 +1460,8 @@ const ids=Object.keys(defaults);
 const $=id=>document.getElementById(id);
 const pageParams=new URLSearchParams(location.search);
 const embedMode=pageParams.get('embed');
-let syncingFromParent=false;
+const scenarioFields=['goldPrice','makingCharges','margin'];
+let syncingFromParent=Boolean(embedMode);
 if(embedMode){document.body.classList.add('embed-calculator',`embed-${embedMode}`)}
 const inr=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
 const num=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
@@ -1586,7 +1587,7 @@ function update(){
       setText('expiryFormula',`${pct(c.tradRoi)} margin ÷ ${pct(annualRate)} annual opportunity cost × 12`);
       setText('expiryFigures',`${fmtInr(c.tradCapital)} capital · ${fmtInr(c.tradProfitPerSale)} expected margin · ${fmtInr(monthlyCash)} consumed monthly`);
       setText('expiryMonths',Number.isFinite(tradMonths)?dec(tradMonths):'—');
-      setText('expiryCalendarStatus',Number.isFinite(tradMonths)?`Expected margin fully consumed after ${dec(tradMonths)} months`:'No opportunity-cost benchmark applied');
+      setText('expiryCalendarStatus',Number.isFinite(tradMonths)?`Expected margin fully consumed after ${dec(tradMonths)} months`:'No opportunity cost applied');
       const profitPerRotation=c.tradRoi;
       const minimumRotations=profitPerRotation>0?Math.floor(annualRate/profitPerRotation+1e-10)+1:null;
       if(minimumRotations){
@@ -1714,8 +1715,15 @@ function update(){
   $('featureSmartCapitalSegment').style.flexGrow=String(Math.max(c.prototypeCapital,0));$('featureSmartProfitSegment').style.flexGrow=String(Math.max(c.smartProfitPerSale,0));
   setText('scalePrototype',`1,000g × (${fmtInr(v.silverCost)} + ${fmtInr(v.silverMakingCharges)}) = ${fmtInr(c.scalePrototype)}`);setText('scaleProfit',`1,000g × ${fmtInr(c.smartProfitPerGram)} = ${fmtInr(c.scaleProfit)}`);setText('scaleSurplus',fmtInr(c.scaleSurplus));
   updatePrint(v,c,rows);
-  try{localStorage.setItem('karatsSmartCalculator',JSON.stringify(v))}catch(e){}
-  if(embedMode&&!syncingFromParent&&window.parent!==window)window.parent.postMessage({type:'karats-calculator-values',values:v},'*');
+  const blankScenarioFields=scenarioFields.filter(id=>$(id).value==='');
+  if(!embedMode||(!syncingFromParent&&blankScenarioFields.length===0)){
+    try{localStorage.setItem('karatsSmartCalculator',JSON.stringify(v))}catch(e){}
+  }
+  if(embedMode&&!syncingFromParent&&window.parent!==window){
+    const values={...v};
+    blankScenarioFields.forEach(id=>values[id]='');
+    window.parent.postMessage({type:'karats-calculator-values',values},'*');
+  }
 }
 
 function updatePrint(v,c,rows){
@@ -1836,7 +1844,7 @@ $('expiryRate').addEventListener('input',()=>{$('opportunityRate').value=$('expi
 $('rotationStock').addEventListener('input',update);
 document.querySelectorAll('.rotation-days button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.rotation-days button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));update()}));
 document.querySelectorAll('.preset').forEach(btn=>btn.addEventListener('click',()=>{const w=Number(btn.dataset.weight);$('goldDisplayWeight').value=w;$('silverWeight').value=w;update()}));
-$('resetBtn').addEventListener('click',()=>{ids.forEach(id=>$(id).value=defaults[id]);$('opportunityRate').value=10;$('expiryRate').value=10;$('rotationStock').value=10;document.querySelectorAll('.rotation-days button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.days==='25')));$('designWeight').max='20';$('designWeight').value='1';$('designWeightNumber').value='1.0';update();showToast('Defaults restored')});
+$('resetBtn').addEventListener('click',()=>{ids.forEach(id=>$(id).value=embedMode&&scenarioFields.includes(id)?'':defaults[id]);$('opportunityRate').value=10;$('expiryRate').value=10;$('rotationStock').value=10;document.querySelectorAll('.rotation-days button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.days==='25')));$('designWeight').max='20';$('designWeight').value='1';$('designWeightNumber').value='1.0';update();showToast('Defaults restored')});
 $('copyBtn').addEventListener('click',copyResults);$('slideBtn').addEventListener('click',exportSlide);$('printBtn').addEventListener('click',()=>{update();window.print()});
 $('closePortfolioBtn').addEventListener('click',()=>$('portfolioDialog').close());
 $('languageSelect').addEventListener('change',()=>{

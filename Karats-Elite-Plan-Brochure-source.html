@@ -140,6 +140,15 @@ h2.section{font-family:'Cormorant';font-weight:700;font-size:25pt;line-height:1.
 .ws-in i{color:#6f6490;font-style:normal;font-size:8pt;}
 .ws-in b{color:#6f6490;font-size:8pt;}
 .ws-in input{width:100%;min-width:0;height:8mm;border:0;background:transparent;color:#35166e;font:700 10pt 'Jost';outline:none;}
+.ws-fields input[type="number"],input[data-metal-rate],#waitStock,#waitActualSales{appearance:textfield;}
+.ws-fields input[type="number"]::-webkit-inner-spin-button,
+.ws-fields input[type="number"]::-webkit-outer-spin-button,
+input[data-metal-rate]::-webkit-inner-spin-button,
+input[data-metal-rate]::-webkit-outer-spin-button,
+#waitStock::-webkit-inner-spin-button,
+#waitStock::-webkit-outer-spin-button,
+#waitActualSales::-webkit-inner-spin-button,
+#waitActualSales::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
 .ws-in select{height:8mm;border:0;border-left:.6pt solid #e3daf5;background:transparent;color:#4c2394;font:600 7.6pt 'Jost';outline:none;}
 .wait-capital{display:grid;gap:3mm;margin-top:4mm;}
 .wc-box{padding:2.6mm 3.4mm;border:.6pt solid #d8caf3;background:#fff;}
@@ -167,16 +176,36 @@ h2.section{font-family:'Cormorant';font-weight:700;font-size:25pt;line-height:1.
    pill as a block-level flex box pushed to the right instead. */
 .pdf-export-staging .wc-rate{display:flex;width:max-content;margin-left:auto;}
 .wc-months-head{display:block;margin-top:2mm;color:#6f6490;font-size:5.8pt;font-weight:800;letter-spacing:.1em;text-transform:uppercase;}
-.wait-figures{display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:stretch;gap:3.4mm;margin-top:2.4mm;}
-.wait-figures .wf{padding:3.2mm 3.6mm;border:.6pt solid #d7c4ff;background:#f7f3ff;}
-.wait-figures .wf span{display:block;color:#6f6490;font-size:7.5pt;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
-.wait-figures .wf strong{display:block;margin-top:2mm;color:#35166e;font-family:'Jost',sans-serif;font-size:19pt;font-weight:700;line-height:1.05;font-variant-numeric:lining-nums tabular-nums;}
-.wait-figures .wf.wf-main{background:#35166e;border-color:#35166e;color:#fff;}
-.wait-figures .wf.wf-main span{color:#d7c4ff;}
-.wait-figures .wf.wf-main strong{color:#fff;font-size:25pt;}
-.wait-figures .wf.wf-main em{display:block;margin-top:1mm;color:#d7c4ff;font-size:8pt;font-style:normal;font-weight:700;letter-spacing:.2em;text-transform:uppercase;}
+.waiting-page{
+  --wait-figure-size:40px;
+  --wait-figure-line:calc(var(--wait-figure-size) * 1.05);
+}
+.wait-figures{
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1.02fr) minmax(0,1.78fr);
+  align-items:stretch;gap:3.4mm;margin-top:2.4mm;
+}
+.waiting-page .wf{
+  display:grid;grid-template-rows:auto 1fr;align-items:start;row-gap:8px;text-align:center;
+  min-width:0;padding:10px 12px;border:.6pt solid #d7c4ff;background:#f7f3ff;
+}
+.waiting-page .wf span{display:block;color:#6f6490;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.3;}
+.waiting-page .wf strong{
+  display:block;color:#35166e;font-family:'Jost',sans-serif;font-size:var(--wait-figure-size);
+  font-weight:700;line-height:var(--wait-figure-line);font-variant-numeric:lining-nums tabular-nums;
+}
+.waiting-page .wf-main{background:#35166e;border-color:#35166e;color:#fff;}
+.waiting-page .wf-main span{color:#d7c4ff;}
+.waiting-page .wf-main strong{color:#fff;}
+.wait-break-even{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,3fr);gap:3.4mm;margin-top:12px;}
+.wait-break-even .wf{--wait-figure-size:32px;align-content:center;grid-template-rows:auto auto auto;}
+.wait-break-even .wf em{display:block;margin-top:1mm;color:#d7c4ff;font-size:11px;font-style:normal;font-weight:700;letter-spacing:.12em;text-transform:uppercase;}
+.wait-time-benchmark{color:#ede5ff;font-size:12px;line-height:1.3;}
+.wait-duration{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:5px;}
+.waiting-page .wait-duration .wait-or{font-size:calc(var(--wait-figure-size) * .6);line-height:var(--wait-figure-line);}
+.wait-duration strong{overflow-wrap:anywhere;}
 .wait-caption{margin-top:2mm;color:#5b4d76;font-size:8.8pt;line-height:1.45;}
-.wait-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:3.4mm;margin-top:2.4mm;}
+.wait-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3.4mm;}
+.wait-cases[hidden]{display:none;}
 .wait-cases>div{padding:2.4mm 3mm;border-left:2.2pt solid #7a4fc0;background:#faf8ff;}
 .wc-state{display:inline-block;margin-bottom:.9mm;padding:.5mm 1.8mm;font-size:6.2pt;font-weight:800;letter-spacing:.11em;text-transform:uppercase;}
 .wait-cases>div.ok{border-left-color:#1f7a52;}
@@ -187,24 +216,25 @@ h2.section{font-family:'Cormorant';font-weight:700;font-size:25pt;line-height:1.
 .wait-cases>div.bad .wc-state{background:#fbe4e8;color:#932035;}
 .wait-cases h4{color:#35166e;font-family:'Jost',sans-serif;font-size:10pt;font-weight:600;font-variant-numeric:lining-nums;}
 .wait-cases p{margin-top:1.4mm;color:#5b4d76;font-size:8.2pt;line-height:1.4;}
-.wait-target{display:grid;grid-template-columns:44mm minmax(0,1fr);gap:3.6mm;margin-top:2.4mm;padding:2.6mm 3.6mm;border:.6pt solid #cbb5f1;background:#f5f0ff;color:#35166e;}
-.wt-answer{display:flex;flex-direction:column;justify-content:center;padding:2.4mm 3mm;background:#35166e;color:#fff;text-align:center;}
-.wt-answer span{font-size:6.4pt;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#d7c4ff;}
-.wt-answer strong{margin-top:1mm;font-family:'Cormorant';font-size:24pt;font-weight:700;line-height:.98;}
-.wt-answer small{margin-top:1.2mm;color:#ede5ff;font-size:6.4pt;line-height:1.25;}
-.wt-detail{display:flex;min-width:0;flex-direction:column;justify-content:center;}
-.wt-head{display:flex;align-items:baseline;justify-content:space-between;gap:4mm;}
-.wt-head strong{font-family:'Cormorant';font-size:12pt;font-weight:700;}
-.wt-head span{color:#6f3fc3;font-size:7pt;font-weight:700;text-align:right;}
-.wt-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.8mm;margin-top:1.8mm;}
-.wt-card{min-width:0;padding:1.8mm 2mm;border:.6pt solid #d8caf3;background:#fff;}
-.wt-card.required{background:#e3d5fa;border:1.2pt solid #6f3fc3;}
+.wait-scenarios{padding:12px;border:.6pt solid #cbb5f1;background:#f5f0ff;color:#35166e;}
+.waiting-page .wt-answer{position:relative;grid-template-rows:auto auto 1fr;--wait-figure-size:30px;}
+.wt-answer > span{padding-inline:14px;}
+.wt-answer small{color:#ede5ff;font-size:12px;line-height:1.25;}
+.wt-cards{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:1.8mm;margin-top:8px;}
+.wt-card{min-width:0;padding:1.8mm 2mm;border:.6pt solid #d8caf3;background:#fff;font:inherit;text-align:left;cursor:pointer;}
+.wt-card :is(.r,.math,.net){display:block;}
+.wt-card:hover{background:#f1e9ff;}
+.wt-card[aria-pressed="true"]{background:#e3d5fa;box-shadow:inset 0 0 0 2px #6f3fc3;}
+.wt-card.required{background:#ede5ff;border:1.2pt solid #6f3fc3;}
+.wt-card.required[aria-pressed="true"]{background:#d9c7fa;}
+.wt-card:focus-visible{outline:2px solid #4c2394;outline-offset:2px;}
 .wt-card .r{color:#6f6490;font-size:6.4pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
 .wt-card .r b{color:#35166e;font-size:11pt;letter-spacing:0;}
 .wt-card .math{margin-top:.6mm;color:#5b4d76;font-size:6pt;line-height:1.25;}
 .wt-card .net{margin-top:.6mm;color:#6f3fc3;font-size:8.4pt;font-weight:800;}
 .wt-card.short .net{color:#8a4562;}
 .wt-card em{display:block;margin-top:.4mm;color:#4c2394;font-size:5.2pt;font-style:normal;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+.wt-card em[hidden]{display:none;}
 .wait-sales{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:3mm;margin-top:2.4mm;padding:2.6mm 3.8mm;border:.6pt solid #cbb5f1;background:#f5f0ff;}
 .wsal-inputs{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:1.6mm;}
 .wsal-inputs>strong{color:#35166e;font-family:'Cormorant';font-size:12pt;font-weight:700;}
@@ -578,30 +608,152 @@ body.presentation-expanded .brochure-slide-1 .brand{font-size:62px;}
 body.presentation-expanded .brochure-slide-1 .brand-sub{font-size:14px;}
 body.presentation-expanded .brochure-slide-1 .tagline{font-size:40px;margin-top:28px;}
 
-/* The waiting page carries more blocks than any other slide, so landscape trims
-   its spacing to land inside the shortest 16:9 canvas and spreads what is left
-   over when the screen is taller. */
-body.presentation-expanded .brochure-slide-2 .p1prob{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:20px 54px 14px;overflow:hidden;}
-body.presentation-expanded .brochure-slide-2 h1{margin-top:6px;font-size:31px;line-height:1.02;}
-body.presentation-expanded .brochure-slide-2 .intro{max-width:1150px;margin-top:6px;font-size:12px;line-height:1.4;}
-body.presentation-expanded .brochure-slide-2 .wait-scenario{margin-top:9px;padding:6px 12px;}
-body.presentation-expanded .brochure-slide-2 .ws-fields{gap:12px;margin-top:7px;}
-body.presentation-expanded .brochure-slide-2 .ws-in input,body.presentation-expanded .brochure-slide-2 .ws-in select{height:24px;}
-body.presentation-expanded .brochure-slide-2 .wait-capital{gap:7px;margin-top:8px;}
-body.presentation-expanded .brochure-slide-2 .wc-box{padding:6px 10px;}
-body.presentation-expanded .brochure-slide-2 .wc-bar{height:8px;margin-top:5px;}
-body.presentation-expanded .brochure-slide-2 .wc-months{margin-top:5px;}
-body.presentation-expanded .brochure-slide-2 .wc-months span i{height:5px;}
-body.presentation-expanded .brochure-slide-2 .wait-figures{margin-top:7px;}
-body.presentation-expanded .brochure-slide-2 .wait-figures .wf{padding:7px 11px;}
-body.presentation-expanded .brochure-slide-2 .wait-figures .wf strong{margin-top:3px;font-size:22px;}
-body.presentation-expanded .brochure-slide-2 .wait-caption{margin-top:5px;font-size:10px;}
-body.presentation-expanded .brochure-slide-2 .wait-cases{margin-top:7px;}
-body.presentation-expanded .brochure-slide-2 .wait-cases>div{padding:6px 10px;}
-body.presentation-expanded .brochure-slide-2 .wait-cases p{margin-top:4px;}
-body.presentation-expanded .brochure-slide-2 .wait-target{margin-top:7px;padding:7px 12px;}
-body.presentation-expanded .brochure-slide-2 .wait-sales{margin-top:7px;}
-body.presentation-expanded .brochure-slide-2 .wait-foot{margin-top:5px;font-size:9px;}
+/* Use portrait stacking and a two-column layout for the full-screen summary. */
+.waiting-page .p1prob,.waiting-results-page .p1prob{
+  display:flex;flex-direction:column;justify-content:center;height:100%;padding:10mm 12mm;
+}
+.waiting-page .p1prob{padding-block:5mm;}
+.waiting-page .p1prob>*,
+.waiting-results-page .p1prob>*{flex-shrink:0;}
+.waiting-page .eyebrow{font-size:14px;}
+.waiting-page h1{font-size:42px;line-height:1.02;}
+.waiting-page .intro{font-size:17px;font-weight:400;max-width:100%;}
+.waiting-page .wait-content{margin-top:12px;}
+.waiting-page .wait-scenario{margin-top:0;padding:9px 16px;}
+.waiting-page .ws-fields{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:12px;}
+.waiting-page :is(.ws-title,.ws-presets button,.ws-fields label,.ws-in select,.wc-rate){font-size:13px;}
+.waiting-page .ws-in :is(input,select){height:38px;}
+.waiting-page :is(.ws-in input,.wc-rate input){font-size:17px;}
+.waiting-page .wait-capital{gap:10px;margin-top:12px;}
+.waiting-page .wc-box{padding:7px 16px;}
+.waiting-page .wc-meta{font-size:16px;}
+.waiting-page .wc-meta strong{font-size:26px;}
+.waiting-page .wc-rate input{width:52px;height:28px;}
+.waiting-page .wc-months{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px;}
+.waiting-page :is(.wc-months span,.wc-months span b,.wc-months span u){font-size:12px;}
+.waiting-page .wait-figures{margin-top:12px;}
+.waiting-page .wait-cases>div{padding:10px 12px;}
+.waiting-page :is(.wait-caption,.wait-cases p){font-size:14px;}
+.waiting-page .wait-cases h4{font-size:18px;}
+.waiting-page .wc-state{font-size:11px;}
+.waiting-results-page .wait-guide{margin:4px 0 0;color:#5b4d76;font-size:12px;line-height:1.3;}
+.waiting-results-page .wait-guide:empty{display:none;}
+.waiting-results-page :is(.wait-sales,.wait-foot){margin-top:12px;}
+.waiting-results-page .wait-sales{padding:12px;}
+.waiting-results-page .wsal-out span{font-size:13px;}
+.waiting-results-page .wait-foot{font-size:14px;}
+.wait-scenarios h2,.waiting-results-page .wsal-inputs>strong{font-family:'Cormorant';font-size:18px;}
+.waiting-results-page :is(.wt-card .r,.wt-card .math,.wt-card em,.wsal-inputs label,.wsal-days,.wsal-out small){font-size:11px;}
+.waiting-results-page .wt-card{padding:7px 5px;overflow-wrap:anywhere;}
+.waiting-results-page .wt-card .net{font-size:13px;}
+.wait-calc-button{display:inline-grid;place-items:center;width:17px;height:17px;padding:0;margin-left:4px;vertical-align:middle;border:0;border-radius:50%;color:#4c2394;background:#ebe1fd;font:800 12px/1 'Jost',sans-serif;cursor:help;}
+.wait-calc-button:hover,.wait-calc-button:focus-visible{color:#fff;background:#4c2394;}
+.wait-calc-button:focus-visible{outline:2px solid #6f3fc3;outline-offset:2px;}
+.wt-answer .wait-calc-button{position:absolute;top:3px;right:4px;}
+.wt-answer .wait-calc-button{background:#eadfff;}
+.wt-answer .wait-calc-button:hover,.wt-answer .wait-calc-button:focus-visible{color:#35166e;background:#fff;}
+.wait-calc-description,.wait-calc-popup[hidden]{display:none!important;}
+.wait-calc-popup{position:fixed;z-index:12500;width:max-content;overflow:auto;padding:9px 12px;border:1px solid #9871dc;border-radius:7px;background:#fff;color:#35166e;box-shadow:0 4px 16px #35166e30;font:500 14px/1.4 'Jost',sans-serif;text-size-adjust:none;white-space:pre-line;overflow-wrap:anywhere;}
+@media print{.wait-calc-button,.wait-calc-popup{display:none!important;}}
+.waiting-results-page .wait-sales{grid-template-columns:repeat(3,minmax(0,1fr));}
+.waiting-results-page .wsal-inputs{grid-column:1/-1;}
+.waiting-results-page .wsal-controls{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;}
+.wait-stock-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
+.wait-stock-controls input{width:72px;}
+.waiting-results-page .wsal-out strong{font-size:26px;white-space:normal;overflow-wrap:anywhere;}
+.wait-actual{margin-top:12px;padding:12px;border:.6pt solid #cbb5f1;background:#f5f0ff;}
+.wait-actual-controls{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;}
+.wait-actual-title{color:#35166e;font-family:'Cormorant';font-size:21px;font-weight:700;}
+.wait-actual-fields{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px;}
+.wait-actual-field-label{display:block;margin-bottom:3px;color:#5b4d76;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
+.wait-actual-entry{display:flex;align-items:center;border:1px solid #a888e0;border-radius:5px;background:#fff;}
+.wait-actual-entry:focus-within{border-color:#4c2394;box-shadow:0 0 0 1px #4c2394;}
+.wait-actual-entry input{width:60px;height:30px;padding:0 7px;border:0;background:transparent;color:#35166e;font:700 14px 'Jost',sans-serif;outline:0;}
+.wait-actual-entry span{padding:0 7px;border-left:1px solid #e3daf5;color:#5b4d76;font-size:11px;font-weight:700;white-space:nowrap;}
+.wait-actual-toggle{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid #c3a9ff;border-radius:5px;background:#ebe1fd;}
+.wait-actual-toggle button{min-height:24px;padding:0 8px;border:1px solid transparent;border-radius:3px;background:transparent;color:#4c2394;font:600 13px 'Jost',sans-serif;cursor:pointer;}
+:is(#waitStockUnit,#waitActualUnit) button[aria-pressed="true"]{border-color:#9871dc;background:#fff;color:#35166e;}
+#waitActualPeriod button[aria-pressed="true"]{background:#35166e;color:#fff;}
+.wait-actual-toggle button:focus-visible{position:relative;outline:2px solid #6f3fc3;outline-offset:1px;}
+.wait-actual-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px;}
+.wait-actual-metrics .wait-pace{grid-column:1/-1;margin:0;color:#35166e;font-size:14px;font-weight:700;}
+.wait-actual-metrics .wsal-out{justify-content:flex-start;padding:9px 10px;}
+.wait-actual-metrics .wsal-out strong{font-size:23px;}
+.wait-cost{grid-column:1/-1;padding:8px 10px;border:.6pt solid #d8caf3;background:#fff;}
+.wait-cost-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;color:#35166e;}
+.wait-cost-heading strong{font-size:14px;}
+.wait-cost-heading small{color:#5b4d76;font-size:11px;}
+.wait-return-comparison{margin:6px 0 0;color:#35166e;font-size:14px;}
+.wait-return-comparison b{font-size:16px;}
+.wait-cost-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:6px;}
+.wait-cost-period{padding:0 8px;text-align:center;}
+.wait-cost-period + .wait-cost-period{border-left:1px solid #d8caf3;}
+.wait-cost-period span{display:block;color:#6f6490;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;}
+.wait-cost-period strong{display:block;margin-top:2px;color:#35166e;font-size:23px;line-height:1.1;overflow-wrap:anywhere;}
+.wait-benchmark{background:#faf7ff;}
+.wait-benchmark p{margin:3px 0 0;color:#5b4d76;font-size:11px;}
+.wait-benchmark .wait-cost-period small{display:block;margin-top:3px;color:#5b4d76;font-size:11px;line-height:1.3;overflow-wrap:anywhere;}
+.wait-benchmark .wait-sales-profit{margin-top:6px;}
+.wait-sales-profit b{display:block;color:#35166e;font-size:16px;}
+#waitAnnualOutcome[data-outcome="shortfall"]{border-color:#c996a6;background:#fff5f7;}
+#waitAnnualOutcome[data-outcome="shortfall"] strong{color:#932035;}
+#waitAnnualOutcome[data-outcome="surplus"]{border-color:#95c4ac;background:#f2faf5;}
+#waitAnnualOutcome[data-outcome="surplus"] strong{color:#1a6647;}
+
+body.presentation-expanded > .waiting-results-page{min-height:1040px;}
+body.presentation-expanded > .waiting-results-page .p1prob{padding:32px 52px;}
+body.presentation-expanded > .waiting-page .p1prob{justify-content:flex-start;padding:26px 42px;}
+body.presentation-expanded > .waiting-page .eyebrow{font-size:17px;}
+body.presentation-expanded > .waiting-page h1{font-size:68px;}
+body.presentation-expanded > .waiting-page h1 br{display:none;}
+body.presentation-expanded > .waiting-page .intro{font-size:23px;}
+body.presentation-expanded > .waiting-page .wait-content{display:grid;flex:1;min-height:0;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;margin-top:20px;}
+body.presentation-expanded > .waiting-page .wait-content>div{display:flex;flex-direction:column;min-width:0;}
+body.presentation-expanded > .waiting-page .wait-scenario{padding:12px 16px;}
+body.presentation-expanded > .waiting-page .ws-fields{grid-template-columns:1.5fr repeat(3,minmax(0,1fr));}
+body.presentation-expanded > .waiting-page .wait-capital{flex:1;grid-template-rows:auto 1fr;}
+body.presentation-expanded > .waiting-page .wc-box{padding:10px 16px;}
+body.presentation-expanded > .waiting-page .wc-box:last-child{display:flex;flex-direction:column;}
+body.presentation-expanded > .waiting-page .wc-meta strong{font-size:30px;}
+body.presentation-expanded > .waiting-page .wc-months{flex:1;align-content:space-evenly;}
+body.presentation-expanded > .waiting-page .wc-months:empty{display:none;}
+body.presentation-expanded > .waiting-page :is(.wc-months span,.wc-months span b,.wc-months span u){font-size:14px;}
+body.presentation-expanded > .waiting-page .wait-figures{--wait-figure-size:46px;margin-top:0;}
+body.presentation-expanded > .waiting-page .wt-answer{--wait-figure-size:36px;}
+body.presentation-expanded > .waiting-page .wait-break-even{display:flex;flex:1;flex-direction:column;}
+body.presentation-expanded > .waiting-page .wait-break-even .wf{--wait-figure-size:48px;flex:1;}
+body.presentation-expanded > .waiting-page .wait-duration{width:min(100%,360px);justify-self:center;}
+body.presentation-expanded > .waiting-page .wait-time-benchmark{font-size:16px;}
+body.presentation-expanded > .waiting-page .wait-cases{flex:1;}
+body.presentation-expanded > .waiting-page .wait-cases>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
+body.presentation-expanded > .waiting-page :is(.wait-caption,.wait-cases p){font-size:16px;}
+body.presentation-expanded > .waiting-page .wait-cases h4{font-size:21px;}
+body.presentation-expanded > .waiting-results-page :is(.wait-sales,.wait-foot){margin-top:10px;}
+body.presentation-expanded > .waiting-results-page :is(.wait-scenarios,.wait-sales){padding:12px 22px;}
+body.presentation-expanded > .waiting-results-page .wsal-out span{font-size:17px;}
+body.presentation-expanded > .waiting-results-page :is(.wait-foot,.wt-card .net){font-size:18px;}
+body.presentation-expanded > .waiting-results-page :is(.wait-scenarios h2,.wsal-inputs>strong){font-size:24px;}
+body.presentation-expanded > .waiting-results-page :is(.wt-card .r,.wt-card .math,.wt-card em,.wsal-inputs label,.wsal-days,.wsal-out small){font-size:14px;}
+body.presentation-expanded > .waiting-results-page .wt-card{padding:9px 12px;}
+body.presentation-expanded > .waiting-results-page .wait-sales{grid-template-columns:auto repeat(3,minmax(0,1fr));}
+body.presentation-expanded > .waiting-results-page .wsal-inputs{grid-column:auto;}
+body.presentation-expanded > .waiting-results-page .wsal-controls{flex-direction:column;align-items:flex-start;gap:6px;}
+body.presentation-expanded > .waiting-results-page .wsal-out strong{font-size:34px;}
+body.presentation-expanded > .waiting-results-page .wait-actual{margin-top:10px;padding:10px 20px;}
+body.presentation-expanded > .waiting-results-page .wait-actual-title{font-size:26px;}
+body.presentation-expanded > .waiting-results-page .wait-actual-metrics .wsal-out strong{font-size:29px;}
+body.presentation-expanded > .waiting-results-page :is(.wait-cost-heading strong,.wait-cost-period span){font-size:15px;}
+body.presentation-expanded > .waiting-results-page .wait-cost-heading small{font-size:13px;}
+body.presentation-expanded > .waiting-results-page .wait-cost-period strong{font-size:28px;}
+@media(max-width:700px){
+  body.presentation-deck.karats-shell-page.karats-lane-collapsed:not(.presentation-expanded):has(> .waiting-results-page.presentation-active){--karats-lane:76px;}
+  body.presentation-deck.karats-shell-page.karats-lane-collapsed:not(.presentation-expanded) > .waiting-results-page.presentation-active{
+    left:calc(50% + var(--karats-lane)/2);
+  }
+  body.presentation-deck.karats-shell-page.karats-lane-collapsed:not(.presentation-expanded):has(> .waiting-results-page.presentation-active) .presentation-controls{
+    left:calc(50% + var(--karats-lane)/2);max-width:calc(100vw - var(--karats-lane) - 12px);
+  }
+}
 
 body.presentation-expanded .brochure-slide-3 .p1prob{padding:52px 70px 34px;overflow:hidden;}
 body.presentation-expanded .brochure-slide-3 .p1prob h1{font-size:54px;margin-top:18px;}
@@ -863,57 +1015,136 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
 <div class="page waiting-page">
   <div class="p1prob">
     <div class="kicker-row"><div class="eyebrow">The Economics of Waiting</div><div class="rule"></div></div>
-    <h1>How Long Can Your Capital<br>Afford to Wait?</h1>
+    <h1>How Long Can Your Capital<br> Afford to Wait?</h1>
     <p class="intro">A sale made after the break-even point is still profitable in your books. What it no longer does is beat the return the same capital could have earned elsewhere.</p>
-    <div class="wait-scenario" id="waitScenario">
-      <div class="ws-top"><span class="ws-title">Your scenario</span><div class="ws-presets">
-        <button type="button" data-weight="1">1gm</button><button type="button" data-weight="10">10gm</button><button type="button" data-weight="100">100gm</button><button type="button" data-weight="500">500gm</button><button type="button" data-weight="1000">1,000gm</button>
-      </div></div>
-      <div class="ws-fields">
-        <label>Gold value per gram<span class="ws-in"><i>₹</i><input id="waitGoldPrice" type="number" min="0" step="1" inputmode="decimal"><select id="waitGoldPurity" aria-label="Purity of the entered gold rate"><option value="24">24KT</option><option value="22">22KT</option><option value="18">18KT</option><option value="14">14KT</option><option value="9">9KT</option></select></span></label>
-        <label>Making charges<span class="ws-in"><input id="waitMaking" type="number" min="0" step="0.1" inputmode="decimal"><b>%</b></span></label>
-        <label>Profit margin<span class="ws-in"><input id="waitMargin" type="number" min="0" step="0.1" inputmode="decimal"><b>%</b></span></label>
-        <label>Display weight<span class="ws-in"><input id="waitWeight" type="number" min="0" step="1" inputmode="decimal"><b>g</b></span></label>
+    <div class="wait-content">
+      <div>
+        <div class="wait-scenario" id="waitScenario">
+          <div class="ws-top"><span class="ws-title">Your scenario</span><div class="ws-presets">
+            <button type="button" data-weight="1">1gm</button><button type="button" data-weight="10">10gm</button><button type="button" data-weight="100">100gm</button><button type="button" data-weight="500">500gm</button><button type="button" data-weight="1000">1,000gm</button>
+          </div></div>
+          <div class="ws-fields">
+            <label>Gold value per gram<span class="ws-in"><i>₹</i><input id="waitGoldPrice" type="number" min="0" step="1" inputmode="decimal"><select id="waitGoldPurity" aria-label="Purity of the entered gold rate"><option value="24">24KT</option><option value="22">22KT</option><option value="18">18KT</option><option value="14">14KT</option><option value="9">9KT</option></select></span></label>
+            <label>Making charges<span class="ws-in"><input id="waitMaking" type="number" min="0" step="0.1" inputmode="decimal"><b>%</b></span></label>
+            <label>Profit margin<span class="ws-in"><input id="waitMargin" type="number" min="0" step="0.1" inputmode="decimal"><b>%</b></span></label>
+            <label>Display weight<span class="ws-in"><input id="waitWeight" type="number" min="0" step="1" inputmode="decimal"><b>g</b></span></label>
+          </div>
+        </div>
+        <div class="wait-capital" id="waitCapital">
+          <div class="wc-box">
+            <div class="wc-meta"><span>Traditional display capital<strong id="waitCapitalValue">—</strong></span><span class="r"><b id="waitCapitalRate">—</b> profit<strong id="waitCapitalProfit">—</strong></span></div>
+            <div class="wc-bar"><i id="waitCapitalSeg"></i><em id="waitProfitSeg"></em></div>
+          </div>
+          <div class="wc-box">
+            <div class="wc-meta"><span>Opportunity cost on display capital<strong id="waitOppCapital">—</strong></span><span class="r"><label class="wc-rate">Opportunity cost <input id="waitOppRateInput" type="number" min="0" step="0.5" value="10" inputmode="decimal"><i>%</i></label><strong id="waitOppAnnual">—</strong></span></div>
+            <div class="wc-months" id="waitOppMonths"></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="wait-figures">
+          <div class="wf"><span>Profit per rotation</span><strong data-calc-value="waitRoi">—</strong></div>
+          <div class="wf"><span>Opportunity cost</span><strong data-calc-value="waitBenchmark">10%</strong></div>
+          <div class="wf wf-main wt-answer" data-wait-calc="target" data-calc-label="Stock rotation target">
+            <span>Minimum annual target</span><strong id="waitTargetCount">—</strong><small id="waitTargetPace"></small>
+          </div>
+        </div>
+        <p class="wait-caption" id="waitInputHint">Enter the gold value, making charges and profit margin to calculate the time target.</p>
+        <div class="wait-break-even">
+          <div class="wf wf-main">
+            <span>Time target for one stock rotation</span>
+            <div class="wait-duration">
+              <div><strong data-calc-value="waitMonths">—</strong><em>months</em></div>
+              <span class="wait-or">or</span>
+              <div class="wait-days"><strong data-calc-value="waitDays">—</strong><em title="Calculated using 30 days per month">days</em></div>
+            </div>
+            <p class="wait-time-benchmark" id="waitTimeBenchmark" hidden>To match your <b data-calc-value="waitBenchmark">10%</b> opportunity-cost benchmark.</p>
+          </div>
+          <div class="wait-cases" id="waitCases" hidden>
+            <div class="ok"><span class="wc-state">Economic profit</span><h4>Sold before <span data-calc-value="waitMonths">—</span> months</h4><p>Profit exceeds the accumulated opportunity cost.</p></div>
+            <div class="even"><span class="wc-state">Economic break-even</span><h4>At <span data-calc-value="waitMonths">—</span> months</h4><p>Profit equals the accumulated opportunity cost.</p></div>
+            <div class="bad"><span class="wc-state">Economic loss</span><h4>Sold after <span data-calc-value="waitMonths">—</span> months</h4><p>The sale can still be profitable, but the return is below the opportunity cost rate.</p></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="wait-capital" id="waitCapital">
-      <div class="wc-box">
-        <div class="wc-meta"><span>Traditional display capital<strong id="waitCapitalValue">—</strong></span><span class="r"><b id="waitCapitalRate">—</b> profit<strong id="waitCapitalProfit">—</strong></span></div>
-        <div class="wc-bar"><i id="waitCapitalSeg"></i><em id="waitProfitSeg"></em></div>
-      </div>
-      <div class="wc-box">
-        <div class="wc-meta"><span>Opportunity cost on display capital<strong id="waitOppCapital">—</strong></span><span class="r"><label class="wc-rate">Opportunity cost <input id="waitOppRateInput" type="number" min="0" step="0.5" value="10" inputmode="decimal"><i>%</i></label><strong id="waitOppAnnual">—</strong></span></div>
-        <div class="wc-months" id="waitOppMonths"></div>
-      </div>
-    </div>
-    <div class="wait-figures">
-      <div class="wf"><span>Profit per rotation</span><strong data-calc-value="waitRoi">8%</strong></div>
-      <div class="wf"><span>Opportunity cost</span><strong data-calc-value="waitBenchmark">10%</strong></div>
-      <div class="wf wf-main"><span>Break-even</span><strong data-calc-value="waitMonths">9.6</strong><em>months</em></div>
-    </div>
-    <p class="wait-caption">The point where the opportunity cost of waiting equals the expected <span data-calc-value="waitRoi">8%</span> profit.</p>
-    <div class="wait-cases">
-      <div class="ok"><span class="wc-state">Economic profit</span><h4>Sold before <span data-calc-value="waitMonths">9.6</span> months</h4><p>Profit exceeds the accumulated opportunity cost.</p></div>
-      <div class="even"><span class="wc-state">Break-even</span><h4>At <span data-calc-value="waitMonths">9.6</span> months</h4><p>Profit equals the accumulated opportunity cost.</p></div>
-      <div class="bad"><span class="wc-state">Economic loss</span><h4>Sold after <span data-calc-value="waitMonths">9.6</span> months</h4><p>The sale can still be profitable, but the capital has underperformed the opportunity-cost benchmark rate.</p></div>
-    </div>
-    <div class="wait-target">
-      <div class="wt-answer"><span>Minimum annual target</span><strong id="waitTargetCount">3 rotations</strong><small id="waitTargetPace">One complete stock cycle every 4 months or faster</small></div>
-      <div class="wt-detail">
-        <div class="wt-head"><strong>Stock rotation target</strong><span id="waitTargetFormula">10% opportunity cost ÷ 4% profit per rotation = 2.5 rotations</span></div>
-        <div class="wt-cards" id="waitTargetCards"></div>
-      </div>
+  </div>
+</div>
+
+<div class="page waiting-results-page" role="region" aria-label="Stock rotation and sales targets">
+  <div class="p1prob">
+    <div class="wait-scenarios" id="waitScenarios" hidden>
+      <h2>Choose a rotation scenario</h2>
+      <p class="wait-guide">“Net” shows the difference from the opportunity cost rate. At 0% net, you match that rate.</p>
+      <div class="wt-cards" id="waitTargetCards" role="group" aria-label="Annual rotations for the sales calculation"></div>
     </div>
     <div class="wait-sales" id="waitSales">
-      <div class="wsal-inputs"><strong id="waitSalesTitle">Sales needed at 1.25 rotations</strong>
-        <div class="wsal-controls"><label>Retailer stock <input id="waitStock" type="number" min="0" step="0.5" value="10" inputmode="decimal"><b>kg</b></label>
-        <div class="wsal-days" role="group" aria-label="Working days a month"><span>Days a month</span><button type="button" data-days="25" aria-pressed="true">25</button><button type="button" data-days="30" aria-pressed="false">30</button></div></div>
+      <div class="wsal-inputs"><strong data-wait-calc="sales" data-calc-label="Sales needed"><span id="waitSalesTitle" aria-live="polite">Sales needed to cover opportunity cost</span></strong>
+        <div class="wsal-controls">
+          <div class="wait-stock-controls">
+            <label>Average retailer stock <input id="waitStock" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-label="Average retailer stock in kilograms"></label>
+            <div class="wait-actual-toggle" id="waitStockUnit" role="group" aria-label="Average retailer stock weight unit">
+              <button type="button" value="g" aria-pressed="false">Grams</button>
+              <button type="button" value="kg" aria-pressed="true">Kilograms</button>
+            </div>
+          </div>
+        <div class="wsal-days" role="group" aria-label="Working days a month"><span>Working days a month</span><button type="button" data-days="25" aria-pressed="true">25</button><button type="button" data-days="30" aria-pressed="false">30</button></div></div>
       </div>
       <div class="wsal-out"><span>Yearly sales</span><strong id="waitYear">—</strong><small id="waitYearNote"></small></div>
       <div class="wsal-out"><span>Monthly sales</span><strong id="waitMonth">—</strong><small id="waitMonthNote"></small></div>
-      <div class="wsal-out daily"><span>Daily sales</span><strong id="waitDay">—</strong><small id="waitDayNote"></small></div>
+      <div class="wsal-out daily"><span>Daily sales</span><strong id="waitDay">—</strong><small id="waitDayNote"></small><small id="waitDayGuide"></small></div>
     </div>
-    <p class="wait-foot">Opportunity cost is not an expense deducted from your books. It is the benchmark for what the same capital could have earned elsewhere.</p>
+    <div class="wait-actual" role="region" aria-label="Actual sales compared with break-even">
+      <div class="wait-actual-controls">
+        <strong class="wait-actual-title" data-wait-calc="actual" data-calc-label="Average sales">Average sales</strong>
+        <div class="wait-actual-fields">
+          <div>
+            <label class="wait-actual-field-label" for="waitActualSales">Weight sold</label>
+            <div class="wait-actual-entry">
+              <input id="waitActualSales" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="waitActualBasis">
+              <span id="waitActualBasis">g / month</span>
+            </div>
+          </div>
+          <div>
+            <span class="wait-actual-field-label" id="waitActualUnitLabel">Weight unit</span>
+            <div class="wait-actual-toggle" id="waitActualUnit" role="group" aria-labelledby="waitActualUnitLabel">
+              <button type="button" value="g" aria-pressed="true">Grams</button><button type="button" value="kg" aria-pressed="false">Kilograms</button>
+            </div>
+          </div>
+          <div>
+            <span class="wait-actual-field-label" id="waitActualPeriodLabel">Sales period</span>
+            <div class="wait-actual-toggle" id="waitActualPeriod" role="group" aria-labelledby="waitActualPeriodLabel">
+              <button type="button" value="yearly" aria-pressed="false">Yearly</button><button type="button" value="monthly" aria-pressed="true">Monthly</button><button type="button" value="daily" aria-pressed="false">Daily</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wait-actual-metrics" aria-live="polite">
+        <p class="wait-guide wait-pace" id="waitSalesPace"></p>
+        <div class="wsal-out"><span>Actual vs break-even rotation</span><strong id="waitActualRotation">—</strong><small id="waitActualRotationNote"></small><small id="waitActualRotationGuide"></small></div>
+        <div class="wsal-out"><span>Extra sales to break even</span><strong id="waitExtraSales">—</strong><small id="waitExtraSalesNote"></small></div>
+        <div class="wait-cost wait-benchmark" role="group" aria-labelledby="waitBenchmarkEarningsLabel">
+          <div class="wait-cost-heading"><strong data-wait-calc="benchmark" data-calc-label="What the same capital could earn"><span id="waitBenchmarkEarningsLabel">What the same capital could earn</span></strong><small id="waitBenchmarkEarningsNote"></small></div>
+          <p id="waitBenchmarkEarningsGuide">Estimated earnings if your stock capital earned the opportunity cost rate elsewhere.</p>
+          <div class="wait-cost-periods">
+            <div class="wait-cost-period"><span>Per year</span><strong id="waitAnnualBenchmarkEarnings">—</strong><small class="wait-sales-profit">Estimated current sales profit <b id="waitAnnualSalesProfit">—</b></small><small id="waitAnnualBenchmarkDifference"></small></div>
+            <div class="wait-cost-period"><span>Per month</span><strong id="waitMonthlyBenchmarkEarnings">—</strong><small class="wait-sales-profit">Estimated current sales profit <b id="waitMonthlySalesProfit">—</b></small><small id="waitMonthlyBenchmarkDifference"></small></div>
+            <div class="wait-cost-period"><span>Per working day</span><strong id="waitDailyBenchmarkEarnings">—</strong><small class="wait-sales-profit">Estimated current sales profit <b id="waitDailySalesProfit">—</b></small><small id="waitDailyBenchmarkDifference"></small></div>
+          </div>
+        </div>
+        <div class="wait-cost" id="waitAnnualOutcome">
+          <div class="wait-cost-heading"><strong data-wait-calc="outcome" data-calc-label="Estimated opportunity-cost difference"><span id="waitAnnualOutcomeLabel">Estimated opportunity-cost result</span></strong><small id="waitAnnualOutcomeNote"></small></div>
+          <p class="wait-guide" id="waitAnnualOutcomeGuide"></p>
+          <p class="wait-return-comparison">Estimated annual return on stock capital <b id="waitAnnualStockReturn">—</b> vs <b id="waitReturnOpportunityRate">—</b> opportunity cost</p>
+          <div class="wait-cost-periods">
+            <div class="wait-cost-period"><span>Per year</span><strong id="waitAnnualOutcomeValue">—</strong></div>
+            <div class="wait-cost-period"><span>Per month</span><strong id="waitMonthlyOutcomeValue">—</strong></div>
+            <div class="wait-cost-period"><span>Per working day</span><strong id="waitDailyOutcomeValue">—</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="wait-foot">Opportunity cost compares your estimated sales profit with what the same stock capital could earn elsewhere. The shortfall measures a gap in potential earnings.</p>
   </div>
 </div>
 
@@ -1279,7 +1510,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     '.page .step .t','.page .step .no','.page .why .w span','.page .cred .v','.page .cred .l',
     '.page .footer h4','.page .cta-h','.page .cta-s','.page .cta-p','.page .ct-list .r span','.page .qr .lbl'
   ];
-  const directTextElements=Array.from(document.querySelectorAll('.page *')).filter(el=>!el.closest('svg,.metal-price-tools,.metal-rate-edit,.metal-total,.wait-scenario,.wait-capital,.wait-sales')&&Array.from(el.childNodes).some(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim()));
+  const directTextElements=Array.from(document.querySelectorAll('.page *')).filter(el=>!el.closest('svg,.metal-price-tools,.metal-rate-edit,.metal-total,.wait-scenario,.wait-capital,.wait-sales,.wait-actual,.wait-or,.wait-days')&&Array.from(el.childNodes).some(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim()));
   const candidates=Array.from(new Set([...document.querySelectorAll(selectors.join(',')),...directTextElements]));
   const editables=candidates.filter((el,index,array)=>!array.some(other=>other!==el&&other.contains(el)));
   editables.forEach((el,index)=>{el.dataset.editKey=`brochure-text-${index}`;el.dataset.defaultHtml=el.innerHTML;el.addEventListener('paste',event=>{if(!document.body.classList.contains('brochure-editing'))return;event.preventDefault();const text=(event.clipboardData||window.clipboardData).getData('text/plain');document.execCommand('insertText',false,text)})});
@@ -1312,11 +1543,20 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     if(!templates.some(template=>template.id===lang))lang='en';activeLanguage=lang;languageSelect.value=lang;document.body.dataset.language=lang;document.body.classList.toggle('localized-template',lang!=='en');
     const saved=readSaved(lang);
     const copyUpdates={
+      'In these cards, “net” is the difference from the benchmark. At 0% net, you match the benchmark.':'“Net” shows the difference from the opportunity cost rate. At 0% net, you match that rate.',
+      'The sale can still be profitable, but the capital has underperformed the opportunity-cost benchmark rate.':'The sale can still be profitable, but the return is below the opportunity cost rate.',
       '4. Sale Completed':'4. Sale Completed &amp; Gold Repurchased',
       'Capital returns only when the ornament is finally sold. Any gain from a higher gold price is only an illusionary profit. The same gold must be repurchased at the new higher rate for restocking. After holding costs and negotiations, the actual margin may be much smaller.':'The sold gold must be repurchased to refill the inventory gap, often at the new market rate.'
     };
     let savedCopyUpdated=false;
-    Object.keys(saved).forEach(key=>{if(Object.prototype.hasOwnProperty.call(copyUpdates,saved[key])){saved[key]=copyUpdates[saved[key]];savedCopyUpdated=true}});
+    for(const [key,copy] of Object.entries(saved)){
+      if(typeof copy!=='string')continue;
+      const replacement=Object.hasOwn(copyUpdates,copy)?copyUpdates[copy]:copy;
+      const updated=replacement.replace(/\bOS opportunity cost\b/g,'opportunity cost');
+      if(updated===copy)continue;
+      saved[key]=updated;
+      savedCopyUpdated=true;
+    }
     if(savedCopyUpdated)writeSaved(lang,saved);
     editables.forEach(el=>{el.innerHTML=Object.prototype.hasOwnProperty.call(saved,el.dataset.editKey)?saved[el.dataset.editKey]:el.dataset.defaultHtml});
     setStatus(lang==='en'?'English brochure':`${templateName(lang)} template`);
@@ -1326,17 +1566,310 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
   }
 
   const allBrochurePages=Array.from(document.body.children).filter(el=>el.classList&&el.classList.contains('page'));
-  allBrochurePages.forEach((page,index)=>page.classList.add(`brochure-slide-${index+1}`));
+  // Keep the existing full-screen style numbers when inserting the continuation in the deck.
+  allBrochurePages.filter(page=>!page.classList.contains('waiting-results-page'))
+    .forEach((page,index)=>page.classList.add(`brochure-slide-${index+1}`));
   const originalPages=allBrochurePages.filter(page=>!page.classList.contains('deleted-page'));
   let deckSlides=[];
-  let currentSlide=0;
-  const calculatorDefaults={goldPrice:15000,goldPurity:22,makingCharges:0,margin:6,goldDisplayWeight:1,silverCost:500,silverMakingCharges:0,smartMargin:6,silverWeight:1};
+  let selectedWaitRotations=null;
+  const waitTargetCards=document.getElementById('waitTargetCards');
+  const waitStock=document.getElementById('waitStock');
+  const waitStockUnit=document.getElementById('waitStockUnit');
+  let waitRotationCardOrder='';
+  let currentSlide=history.state?.karatsPreviewSlide??0;
+  if(history.state?.karatsPreviewSlide!==undefined){
+    const state={...history.state};delete state.karatsPreviewSlide;
+    history.replaceState(state,'');
+  }
+  window.addEventListener('karats-preview-reload',()=>history.replaceState({...history.state,karatsPreviewSlide:currentSlide},''));
+  const calculatorDefaults={goldPrice:'',goldPurity:22,makingCharges:'',margin:'',goldDisplayWeight:1,silverCost:500,silverMakingCharges:0,smartMargin:'',silverWeight:1};
+  const waitingInputs={waitGoldPrice:'goldPrice',waitMaking:'makingCharges',waitMargin:'margin'};
+  const waitingInputHint=document.getElementById('waitInputHint');
+  const hasNumber=value=>value!==''&&value!=null&&Number.isFinite(Number(value));
   const currency=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
   const decimal=new Intl.NumberFormat('en-IN',{maximumFractionDigits:0});
   const roundDisplay=n=>{n=Number.isFinite(n)?n:0;const sign=n<0?-1:1,a=Math.abs(n),whole=Math.floor(a);return sign*(whole+(a-whole>=0.4?1:0))};
   const formatCurrency=n=>currency.format(roundDisplay(n));
   const formatDecimal=n=>decimal.format(roundDisplay(n));
-  function readStoredCalculatorValues(){try{return {...calculatorDefaults,...JSON.parse(localStorage.getItem('karatsBrochureCalculatorValues'))}}catch(e){return {...calculatorDefaults}}}
+  const formatWaitingPercentage=n=>`${n.toLocaleString('en-IN',{maximumFractionDigits:2})}%`;
+  const formatWaitingRotations=n=>Number(n).toFixed(2).replace(/\.?0+$/,'');
+  const waitCalcPopup=document.createElement('div');
+  waitCalcPopup.className='wait-calc-popup';
+  waitCalcPopup.hidden=true;
+  waitCalcPopup.setAttribute('aria-hidden','true');
+  document.body.append(waitCalcPopup);
+  let activeWaitCalc=null,waitCalcCloseTimer,waitCalcCount=0;
+  function hideWaitCalculation(){
+    clearTimeout(waitCalcCloseTimer);
+    activeWaitCalc=null;
+    waitCalcPopup.hidden=true;
+  }
+  function showWaitCalculation(calculation){
+    clearTimeout(waitCalcCloseTimer);
+    activeWaitCalc=calculation;
+    const anchor=calculation.button.getBoundingClientRect();
+    const viewport=window.visualViewport;
+    const scale=viewport?.scale||1;
+    const inset=8/scale;
+    const leftEdge=viewport?.offsetLeft||0;
+    const topEdge=viewport?.offsetTop||0;
+    const viewportWidth=viewport?.width||window.innerWidth;
+    const viewportHeight=viewport?.height||window.innerHeight;
+    waitCalcPopup.textContent=calculation.description.textContent;
+    Object.assign(waitCalcPopup.style,{
+      maxWidth:`${Math.min(480/scale,viewportWidth-2*inset)}px`,
+      maxHeight:`${viewportHeight-2*inset}px`,
+      fontSize:`${14/scale}px`,
+      padding:`${9/scale}px ${12/scale}px`
+    });
+    waitCalcPopup.hidden=false;
+    const {offsetWidth:width,offsetHeight:height}=waitCalcPopup;
+    const left=Math.min(leftEdge+viewportWidth-width-inset,Math.max(leftEdge+inset,anchor.left+(anchor.width-width)/2));
+    const below=anchor.bottom+6;
+    const above=anchor.top-height-6;
+    const top=below+height+inset<=topEdge+viewportHeight?below:Math.max(topEdge+inset,above);
+    Object.assign(waitCalcPopup.style,{left:`${left}px`,top:`${top}px`});
+  }
+  function keepWaitCalculationOnHover(){
+    clearTimeout(waitCalcCloseTimer);
+    waitCalcCloseTimer=setTimeout(()=>{
+      if(activeWaitCalc&&document.activeElement!==activeWaitCalc.button)hideWaitCalculation();
+    },160);
+  }
+  function addWaitCalculation(container,label){
+    const button=document.createElement('button');
+    button.className='wait-calc-button';
+    button.type='button';
+    button.textContent='i';
+    button.setAttribute('aria-label',`Calculation for ${label}`);
+    const description=document.createElement('span');
+    description.className='wait-calc-description';
+    description.id=`wait-calc-description-${++waitCalcCount}`;
+    description.hidden=true;
+    button.setAttribute('aria-describedby',description.id);
+    container.append(button,description);
+    const calculation={button,description};
+    button.addEventListener('pointerenter',event=>{if(event.pointerType!=='touch')showWaitCalculation(calculation)});
+    button.addEventListener('pointerleave',keepWaitCalculationOnHover);
+    button.addEventListener('focus',()=>showWaitCalculation(calculation));
+    button.addEventListener('blur',hideWaitCalculation);
+    button.addEventListener('click',()=>showWaitCalculation(calculation));
+    return calculation;
+  }
+  const waitCalculations=Object.fromEntries(Array.from(document.querySelectorAll('[data-wait-calc]'),element=>[
+    element.dataset.waitCalc,addWaitCalculation(element,element.dataset.calcLabel||element.textContent)
+  ]));
+  function setWaitCalculation(calculation,lines){
+    calculation.description.textContent=[...new Set(lines.filter(Boolean))].join('\n');
+    if(activeWaitCalc===calculation)showWaitCalculation(calculation);
+  }
+  waitCalcPopup.addEventListener('pointerenter',()=>clearTimeout(waitCalcCloseTimer));
+  waitCalcPopup.addEventListener('pointerleave',keepWaitCalculationOnHover);
+  document.addEventListener('pointerdown',event=>{
+    if(activeWaitCalc&&!activeWaitCalc.button.contains(event.target)&&!waitCalcPopup.contains(event.target))hideWaitCalculation();
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&activeWaitCalc){
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      hideWaitCalculation();
+    }
+  },true);
+  window.addEventListener('resize',hideWaitCalculation);
+  window.addEventListener('scroll',hideWaitCalculation);
+  function renderWaitRotationCards(target,profitPerRotation,benchmark){
+    // Keep five whole rates around higher targets and include the active fixed rate.
+    const first=target>5?Math.max(1,Math.floor(target)-2):1;
+    const counts=new Set(Array.from({length:5},(_,index)=>first+index));
+    if(selectedWaitRotations!==null)counts.add(selectedWaitRotations);
+    const options=[...counts]
+      .filter(count=>target===null||Math.abs(count-target)>=1e-9)
+      .map(count=>({key:String(count),count}));
+    if(target!==null)options.push({key:'break-even',count:target});
+    options.sort((a,b)=>a.count-b.count);
+
+    const order=options.map(option=>option.key).join(',');
+    if(order!==waitRotationCardOrder){
+      const focusedKey=waitTargetCards.contains(document.activeElement)?document.activeElement.dataset.rotationOption:null;
+      waitTargetCards.innerHTML=options.map(({key})=>
+        `<button type="button" class="wt-card" data-rotation-option="${key}" aria-pressed="false"><span class="r"><b></b> per year</span><span class="math"></span><span class="net"></span><em hidden>Use break-even rate</em></button>`
+      ).join('');
+      waitRotationCardOrder=order;
+      if(focusedKey)Array.from(waitTargetCards.children).find(card=>card.dataset.rotationOption===focusedKey)?.focus();
+    }
+
+    return options.map(({key,count},index)=>{
+      const card=waitTargetCards.children[index];
+      const isTarget=key==='break-even';
+      const profit=profitPerRotation*count;
+      const net=isTarget?0:profit-benchmark;
+      const sign=net>1e-9?'+':net<-1e-9?'−':'';
+      card.dataset.rotations=String(count);
+      card.classList.toggle('required',isTarget);
+      card.classList.toggle('short',net<-1e-9);
+      const isSelected=selectedWaitRotations===null?isTarget:Math.abs(selectedWaitRotations-count)<1e-9;
+      card.setAttribute('aria-pressed',String(isSelected));
+      card.querySelector('.r b').textContent=`${formatWaitingRotations(count)}×`;
+      card.querySelector('.math').textContent=`${profit.toLocaleString('en-IN')}% profit − ${benchmark.toLocaleString('en-IN')}% opportunity cost`;
+      card.querySelector('.net').textContent=`${sign}${Math.abs(net).toLocaleString('en-IN')}% net`;
+      card.querySelector('em').hidden=!isTarget;
+      return `${formatWaitingRotations(count)}×: ${profit.toLocaleString('en-IN')}% return, ${sign}${Math.abs(net).toLocaleString('en-IN')} percentage points vs the opportunity cost rate.`;
+    });
+  }
+  const formatSalesWeight=grams=>grams>=1000
+    ?`${(grams/1000).toLocaleString('en-IN',{maximumFractionDigits:2})} kg`
+    :`${grams.toLocaleString('en-IN',{maximumFractionDigits:1})} g`;
+  function renderActualSales({stockGrams,workingDays,costPerGram,profitPerRotation,benchmark,breakEvenRotations,stockCapitalFormula}){
+    const salesInput=document.getElementById('waitActualSales');
+    const period=document.querySelector('#waitActualPeriod [aria-pressed="true"]').value;
+    const unit=document.querySelector('#waitActualUnit [aria-pressed="true"]').value;
+    const unitGrams=unit==='kg'?1000:1;
+    const periodLabels={yearly:'year',monthly:'month',daily:'day'};
+    const periodsPerYear={yearly:1,monthly:12,daily:12*workingDays};
+    const enteredGrams=salesInput.valueAsNumber*unitGrams;
+    const annualGrams=enteredGrams*periodsPerYear[period];
+    const monthlyGrams=annualGrams/12;
+    const hasStock=Number.isFinite(stockGrams)&&stockGrams>0;
+    const hasSales=Number.isFinite(annualGrams)&&annualGrams>=0;
+    const actualRotations=hasStock&&hasSales?annualGrams/stockGrams:NaN;
+    const canCompare=Number.isFinite(actualRotations);
+    const rotationLabel=rotations=>Number.isFinite(rotations)
+      ?`${rotations.toLocaleString('en-IN',{maximumFractionDigits:2})}×`
+      :'—';
+    const target=benchmark===0?0:breakEvenRotations;
+    const setText=(id,text)=>{document.getElementById(id).textContent=text};
+    const salesPeriodLabel=period==='daily'?'working day':periodLabels[period];
+    setText('waitActualBasis',`${unit} / ${periodLabels[period]}`);
+    setText('waitActualRotation',`${rotationLabel(actualRotations)} vs ${rotationLabel(target)}`);
+    setText('waitActualRotationNote',canCompare
+      ?`${formatSalesWeight(enteredGrams)} per ${salesPeriodLabel}`
+      :hasStock?'Enter average sales to compare.':'Enter an average stock above 0 kg.');
+    setText('waitActualRotationGuide',canCompare
+      ?`${formatSalesWeight(annualGrams)} sold per year ÷ ${formatSalesWeight(stockGrams)} in stock.`
+      :'');
+    const missingSales=hasStock?'Enter average sales to calculate this value.':'Enter an average stock above 0 kg.';
+    const targetFormula=target===0?'Break-even target: 0 rotations at 0% opportunity cost.'
+      :Number.isFinite(target)?`Break-even: ${benchmark.toLocaleString('en-IN')}% opportunity cost ÷ ${profitPerRotation.toLocaleString('en-IN')}% profit per rotation ≈ ${rotationLabel(target)}.`
+      :'Enter a profit margin above 0% to calculate break-even.';
+    const salesAnnualization={
+      yearly:`${formatSalesWeight(enteredGrams)} per year`,
+      monthly:`${formatSalesWeight(enteredGrams)} per month × 12 months`,
+      daily:`${formatSalesWeight(enteredGrams)} per working day × ${workingDays} working days × 12 months`
+    };
+    const rotationFormula=canCompare
+      ?`Actual: (${salesAnnualization[period]}) ÷ ${formatSalesWeight(stockGrams)} stock ≈ ${rotationLabel(actualRotations)}.\n${targetFormula}`
+      :`${missingSales}\n${targetFormula}`;
+
+    const stockValue=stockGrams*costPerGram;
+    const annualBenchmarkEarnings=stockValue*benchmark/100;
+    const hasBenchmarkEarnings=stockValue>0&&Number.isFinite(annualBenchmarkEarnings);
+    const annualStockReturn=actualRotations*profitPerRotation;
+    const annualSalesProfit=stockValue*annualStockReturn/100;
+    const annualDifference=stockValue*(annualStockReturn-benchmark)/100;
+    const hasAnnualResult=canCompare&&stockValue>0&&Number.isFinite(annualDifference);
+    const stockReturnLabel=hasAnnualResult?formatWaitingPercentage(annualStockReturn):'—';
+    const benchmarkLabel=formatWaitingPercentage(benchmark);
+    setText('waitAnnualStockReturn',stockReturnLabel);
+    setText('waitReturnOpportunityRate',benchmarkLabel);
+    const rounded=hasAnnualResult?roundDisplay(annualDifference):0;
+    const outcome=rounded<0?'shortfall':rounded>0?'surplus':'';
+    document.getElementById('waitAnnualOutcome').dataset.outcome=outcome;
+    setText('waitAnnualOutcomeLabel',`Estimated opportunity-cost ${outcome||'result'}`);
+    const periodResult=periods=>hasAnnualResult?formatCurrency(Math.abs(annualDifference)/periods):'—';
+    setText('waitAnnualOutcomeValue',periodResult(1));
+    setText('waitMonthlyOutcomeValue',periodResult(12));
+    setText('waitDailyOutcomeValue',periodResult(12*workingDays));
+    const missingCapital='Enter average stock, a gold value above ₹0 and making charges.';
+    const missingOutcome=canCompare?(hasBenchmarkEarnings?'Enter a profit margin to calculate this value.':missingCapital):missingSales;
+    setText('waitAnnualOutcomeNote',hasAnnualResult
+      ?`${benchmark.toLocaleString('en-IN')}% opportunity cost · ${workingDays} working days per month`
+      :canCompare?missingOutcome:'');
+    setText('waitAnnualOutcomeGuide',hasAnnualResult
+      ?`Per year: ${formatCurrency(annualSalesProfit)} estimated profit from current sales vs ${formatCurrency(annualBenchmarkEarnings)} at the opportunity cost rate.`
+      :'');
+
+    setText('waitBenchmarkEarningsLabel',`What the same capital could earn at ${benchmark.toLocaleString('en-IN')}%`);
+    setText('waitBenchmarkEarningsNote',hasBenchmarkEarnings
+      ?`${formatCurrency(stockValue)} stock capital · ${workingDays} working days per month`
+      :missingCapital);
+    setText('waitBenchmarkEarningsGuide',hasAnnualResult
+      ?`Estimated earnings if your stock capital earned the opportunity cost rate elsewhere. The ${outcome||'difference'} is also shown in the next box.`
+      :'Estimated earnings if your stock capital earned the opportunity cost rate elsewhere.');
+    const profitExplanation=`${formatSalesWeight(annualGrams)} sold per year at ${profitPerRotation.toLocaleString('en-IN')}% profit on stock cost earns about ${formatCurrency(annualSalesProfit)}.`;
+    const annualGapFormula=annualDifference>0
+      ?`${formatCurrency(annualSalesProfit)} sales profit − ${formatCurrency(annualBenchmarkEarnings)} potential earnings`
+      :`${formatCurrency(annualBenchmarkEarnings)} potential earnings − ${formatCurrency(annualSalesProfit)} sales profit`;
+    const benchmarkFormulas=[stockCapitalFormula];
+    const outcomeFormulas=hasAnnualResult?[
+      `Estimated annual return on stock capital = (${formatCurrency(annualSalesProfit)} annual sales profit ÷ ${formatCurrency(stockValue)} stock capital) × 100 ≈ ${stockReturnLabel}.`,
+      `Opportunity cost benchmark: ${benchmarkLabel}.`
+    ]:[];
+    for(const [period,divisor,division,label] of [['Annual',1,'','Year'],['Monthly',12,'12 months','Month'],['Daily',12*workingDays,`(12 months × ${workingDays} working days)`,'Working day']]){
+      setText(`wait${period}BenchmarkEarnings`,hasBenchmarkEarnings?formatCurrency(annualBenchmarkEarnings/divisor):'—');
+      const difference=roundDisplay(-annualDifference/divisor);
+      let comparison='';
+      if(hasAnnualResult){
+        comparison=difference===0?'Matches current sales profit'
+          :`${formatCurrency(Math.abs(difference))} ${difference>0?'above':'below'} current sales profit`;
+      }
+      setText(`wait${period}BenchmarkDifference`,comparison);
+      const benchmarkFormula=division
+        ?`${formatCurrency(annualBenchmarkEarnings)} potential annual earnings ÷ ${division}`
+        :`${formatCurrency(stockValue)} stock capital × ${benchmark.toLocaleString('en-IN')}%`;
+      const benchmarkForPeriod=formatCurrency(annualBenchmarkEarnings/divisor);
+      const profitForPeriod=formatCurrency(annualSalesProfit/divisor);
+      setText(`wait${period}SalesProfit`,hasAnnualResult?profitForPeriod:'—');
+      const comparisonFormula=difference<0
+        ?`${profitForPeriod} sales profit − ${benchmarkForPeriod} potential earnings`
+        :`${benchmarkForPeriod} potential earnings − ${profitForPeriod} sales profit`;
+      benchmarkFormulas.push(hasBenchmarkEarnings
+        ?`${label}: ${benchmarkFormula} ≈ ${benchmarkForPeriod}.${comparison?`\n${comparisonFormula} ≈ ${difference===0?'₹0 difference':comparison}.`:''}`
+        :missingCapital);
+      const gapFormula=division?`${periodResult(1)} annual difference ÷ ${division}`:annualGapFormula;
+      outcomeFormulas.push(hasAnnualResult
+        ?`${label}: ${gapFormula} ≈ ${periodResult(divisor)}.${division?'':`\n${profitExplanation}`}`
+        :missingOutcome);
+    }
+    setWaitCalculation(waitCalculations.benchmark,benchmarkFormulas);
+    setWaitCalculation(waitCalculations.outcome,outcomeFormulas);
+
+    const monthlyTarget=target==null?NaN:stockGrams*target/12;
+    const monthlyGap=Math.max(0,monthlyTarget-monthlyGrams);
+    const hasGap=canCompare&&Number.isFinite(monthlyGap);
+    const formatGap=grams=>grams>0&&grams<0.05?'<0.1 g':formatSalesWeight(grams);
+    const gap=monthlyGap>1e-7?monthlyGap:0;
+    const primaryGap=gap*12/periodsPerYear[period];
+    const secondaryGap=period==='daily'?gap:gap/workingDays;
+    const currentPace=`You sell ${formatGap(monthlyGrams/workingDays)} per working day.`;
+    setText('waitSalesPace',!canCompare?'':hasGap
+      ?`${currentPace} ${formatGap(monthlyTarget/workingDays)} per working day covers the opportunity cost.`
+      :currentPace);
+    setText('waitExtraSales',hasGap?`${formatGap(primaryGap)} / ${periodLabels[period]}`:'—');
+    setText('waitExtraSalesNote',hasGap
+      ?gap>0?`Sell ${formatGap(secondaryGap)} more per ${period==='daily'?'month':'working day'} to cover the opportunity cost.`:'Your sales meet or exceed the target for covering opportunity cost.'
+      :canCompare?'A positive profit per rotation is needed.':'');
+    const extraSalesFormula=hasGap
+      ?gap>0?`${formatGap(monthlyTarget)} monthly target − ${formatGap(monthlyGrams)} current sales ≈ ${formatGap(gap)} extra per month.\n${formatGap(gap)} ÷ ${workingDays} working days ≈ ${formatGap(gap/workingDays)} extra per working day.`
+        :`${formatGap(monthlyGrams)} current monthly sales meets or exceeds the ${formatGap(monthlyTarget)} target. Extra sales needed: 0 g.`
+      :canCompare?'Enter a profit margin above 0% to calculate the sales target.':missingSales;
+    setWaitCalculation(waitCalculations.actual,[
+      rotationFormula,
+      canCompare?`${formatGap(monthlyGrams)} monthly sales ÷ ${workingDays} working days ≈ ${formatGap(monthlyGrams/workingDays)} per working day.`:'',
+      hasGap?`${formatGap(monthlyTarget)} monthly target ÷ ${workingDays} working days ≈ ${formatGap(monthlyTarget/workingDays)} per working day.`:'',
+      hasGap&&gap>0&&period==='yearly'?`${formatGap(monthlyTarget*12)} yearly target − ${formatGap(annualGrams)} current yearly sales ≈ ${formatGap(primaryGap)} extra per year.`:'',
+      extraSalesFormula
+    ]);
+  }
+  function readStoredCalculatorValues(){
+    try{
+      const saved=JSON.parse(localStorage.getItem('karatsBrochureCalculatorValues'));
+      // Older versions saved the sample scenario on load, even without an edit.
+      if(saved&&!saved.scenarioDefaultsVersion&&saved.goldPrice===15000&&saved.makingCharges===0&&saved.margin===6){
+        Object.values(waitingInputs).forEach(key=>delete saved[key]);
+      }
+      return {...calculatorDefaults,...saved};
+    }catch(e){return {...calculatorDefaults}}
+  }
   let latestCalculatorValues=readStoredCalculatorValues();
   const metalRateKeys=['22','18','9','925','plated'];
   const validGoldPurities=[24,22,18,14,9];
@@ -1374,7 +1907,10 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     v.goldPurity=validGoldPurities.includes(Number(v.goldPurity))?Number(v.goldPurity):22;
     v.smartMargin=v.margin;
     v.silverWeight=v.goldDisplayWeight;
-    const safe=(a,b)=>b?a/b:0;const tradCostPerGram=v.goldPrice*(1+v.makingCharges/100);const tradProfitPerSale=tradCostPerGram*(v.margin/100)*v.goldDisplayWeight;const smartProfitPerSale=tradCostPerGram*(v.margin/100)*v.silverWeight;const profitPerSale=smartProfitPerSale;
+    const hasCost=v.goldPrice>0&&hasNumber(v.makingCharges);
+    const hasProfit=hasCost&&hasNumber(v.margin);
+    const tradCostPerGram=hasCost?v.goldPrice*(1+v.makingCharges/100):NaN;
+    const safe=(a,b)=>b?a/b:0;const tradProfitPerSale=hasProfit?tradCostPerGram*(v.margin/100)*v.goldDisplayWeight:NaN;const smartProfitPerSale=hasProfit?tradCostPerGram*(v.margin/100)*v.silverWeight:NaN;const profitPerSale=smartProfitPerSale;
     const tradGoldValue=v.goldPrice*v.goldDisplayWeight;const tradCapital=tradCostPerGram*v.goldDisplayWeight;const prototypeCapital=(v.silverCost+v.silverMakingCharges)*v.silverWeight;const tradRoi=safe(tradProfitPerSale,tradCapital)*100;const smartRoi=safe(smartProfitPerSale,prototypeCapital)*100;
     const capitalRatio=safe(tradCapital,prototypeCapital);const efficiencyRatio=safe(smartRoi,tradRoi);const prototypeCount=Math.max(0,Math.floor(safe(tradCapital,prototypeCapital)));const sameCapitalProfit=prototypeCount*profitPerSale;
     const values={tradCapital:formatCurrency(tradCapital),prototypeCapital:formatCurrency(prototypeCapital),tradProfitPerSale:formatCurrency(tradProfitPerSale),profitPerSale:formatCurrency(profitPerSale),margin:`${formatDecimal(v.margin)}%`,tradRoi:`${formatDecimal(tradRoi)}%`,smartRoi:`${formatDecimal(smartRoi)}%`,capitalRatio:`${formatDecimal(capitalRatio)}×`,efficiencyRatio:`${formatDecimal(efficiencyRatio)}×`,prototypeCount:formatDecimal(prototypeCount),sameCapitalProfit:formatCurrency(sameCapitalProfit)};
@@ -1388,95 +1924,112 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
       const months=benchmark>0&&tradRoi>0?tradRoi/benchmark*12:null;
       const breakEvenRotations=tradRoi>0?benchmark/tradRoi:null;
       const whole=breakEvenRotations!=null?Math.floor(breakEvenRotations+1e-9)+1:null;
-      values.waitRoi=`${formatDecimal(tradRoi)}%`;
-      values.waitBenchmark=`${formatDecimal(benchmark)}%`;
+      values.waitRoi=hasProfit?`${formatDecimal(tradRoi)}%`:'—';
+      values.waitBenchmark=formatWaitingPercentage(benchmark);
       values.waitMonths=months!=null?oneDp(months):'—';
+      values.waitDays=months!=null?decimal.format(months*30):'—';
       values.waitBreakEven=breakEvenRotations!=null?Number(breakEvenRotations).toFixed(2).replace(/\.?0+$/,''):'—';
       values.waitWhole=whole!=null?String(whole):'—';
+      const stockUnit=waitStockUnit.querySelector('[aria-pressed="true"]').value;
+      const stockGrams=Math.max(0,waitStock.valueAsNumber||0)*(stockUnit==='kg'?1000:1);
       {
         const answer=document.getElementById('waitTargetCount'),pace=document.getElementById('waitTargetPace');
-        const formula=document.getElementById('waitTargetFormula'),cards=document.getElementById('waitTargetCards');
-        const rotationText=n=>Number(n).toFixed(2).replace(/\.?0+$/,'');
-        if(breakEvenRotations!=null&&breakEvenRotations>0&&tradRoi>0){
+        const hasTarget=Number.isFinite(breakEvenRotations)&&breakEvenRotations>0;
+        document.getElementById('waitScenarios').hidden=!hasProfit;
+        const scenarioFormulas=hasProfit?renderWaitRotationCards(hasTarget?breakEvenRotations:null,tradRoi,benchmark):[];
+        if(!hasProfit&&waitRotationCardOrder){waitTargetCards.replaceChildren();waitRotationCardOrder=''}
+        if(hasTarget){
           const exact=breakEvenRotations;
           // The exact turnover is the target; rounding it up overstates what is required.
-          if(answer)answer.textContent=`${rotationText(exact)} ${exact===1?'rotation':'rotations'}`;
+          if(answer)answer.textContent=`${formatWaitingRotations(exact)} ${exact===1?'rotation':'rotations'}`;
           if(pace)pace.textContent=`One complete stock cycle every ${oneDp(12/exact)} months or faster`;
-          if(formula)formula.textContent=`${formatDecimal(benchmark)}% opportunity cost ÷ ${formatDecimal(tradRoi)}% profit per rotation = ${rotationText(exact)} rotations`;
-          if(cards){
-            // The exact figure occupies the slot of its whole part, so the strip reads
-            // 1×, 2.5×, 3×, 4× rather than hiding the real threshold.
-            const floorExact=Math.floor(exact+1e-9);
-            const counts=floorExact<1
-              ?[exact,1,2,3,4]
-              :[0,1,2,3,4].map(step=>(floorExact<=3?1:floorExact-2)+step).map(count=>count===floorExact?exact:count);
-            cards.innerHTML=counts.map(count=>{
-              const isTarget=Math.abs(count-exact)<1e-9;
-              const profit=tradRoi*count,net=profit-benchmark;
-              const sign=net>1e-9?'+':net<-1e-9?'−':'';
-              return `<div class="wt-card${isTarget?' required':''}${net<-1e-9?' short':''}"><div class="r"><b>${rotationText(count)}×</b> per year</div>`
-                +`<div class="math">${formatDecimal(profit)}% profit − ${formatDecimal(benchmark)}% cost</div>`
-                +`<div class="net">${sign}${formatDecimal(Math.abs(net))}% net</div>`
-                +`${isTarget?'<em>Break-even point</em>':''}</div>`;
-            }).join('');
-          }
         }else{
-          if(answer)answer.textContent='No target';
-          if(pace)pace.textContent='Enter a profit margin above 0%';
-          if(formula)formula.textContent='A positive profit per rotation is required';
-          if(cards)cards.innerHTML='';
+          if(answer)answer.textContent=hasProfit?'No target':'—';
+          if(pace)pace.textContent=!hasProfit?'':tradRoi>0?'Opportunity cost is 0%':'Enter a profit margin above 0%';
         }
+        setWaitCalculation(waitCalculations.target,[
+          hasTarget
+            ?`${benchmark.toLocaleString('en-IN')}% annual opportunity cost ÷ ${tradRoi.toLocaleString('en-IN')}% profit per rotation ≈ ${formatWaitingRotations(breakEvenRotations)} rotations per year.\n12 months ÷ the annual rotation target ≈ ${oneDp(12/breakEvenRotations)} months per rotation.`
+            :!hasProfit?waitingInputHint.textContent:benchmark===0?'At 0% opportunity cost, zero rotations are needed to break even.':'Enter a profit margin above 0% to calculate the rotation target.',
+          stockGrams>0?`One rotation means selling ${formatSalesWeight(stockGrams)}, the equivalent of your average stock.`:'One rotation means selling the equivalent of your average stock.',
+          hasProfit?`Each scenario multiplies annual rotations by ${tradRoi.toLocaleString('en-IN')}% profit per rotation, then subtracts the ${benchmark.toLocaleString('en-IN')}% opportunity cost rate.`:'',
+          ...scenarioFormulas
+        ]);
       }
       // Scenario inputs mirror the shared values unless the user is typing in them.
       const setVal=(id,val)=>{const el=document.getElementById(id);if(el&&document.activeElement!==el)el.value=val};
       const txt2=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
       {
-        // Grams are taken from the exact break-even turnover, not the rounded whole number,
-        // so the figures say what the stock must actually do to match the benchmark.
-        const stockGrams=Math.max(0,Number(document.getElementById('waitStock')?.value)||0)*1000;
+        // Use the selected scenario or the exact break-even turnover by default.
         const days=Number(document.querySelector('.wsal-days [aria-pressed="true"]')?.dataset.days)||25;
-        const weight=grams=>grams>=1000?`${(grams/1000).toLocaleString('en-IN',{maximumFractionDigits:2})} kg`:`${grams.toLocaleString('en-IN',{maximumFractionDigits:1})} g`;
-        const rotations=breakEvenRotations;
+        const weight=formatSalesWeight;
+        const rotations=hasProfit?(selectedWaitRotations??breakEvenRotations):null;
         const title=document.getElementById('waitSalesTitle');
-        if(rotations!=null&&rotations>0){
-          const exact=Number(rotations).toFixed(2).replace(/\.?0+$/,'');
+        const hasStock=Number.isFinite(stockGrams)&&stockGrams>0;
+        const rotationLabel=rotations>0?`${formatWaitingRotations(rotations)} ${rotations===1?'rotation':'rotations'}`:'';
+        if(title)title.textContent=rotationLabel?`Sales needed at ${rotationLabel}`:'Sales needed to cover opportunity cost';
+        txt2('waitDayGuide',rotations>0&&stockGrams>0
+          ?selectedWaitRotations===null?'Daily pace to cover opportunity cost.':'Daily pace for the selected rotation scenario.'
+          :'');
+        const stockCostLabel=value=>`₹${Number(value).toLocaleString('en-IN',{maximumFractionDigits:2})}`;
+        const stockCapitalFormula=stockGrams>0&&tradCostPerGram>0
+          ?`${stockCostLabel(v.goldPrice)} gold price/g × (1 + ${Number(v.makingCharges).toLocaleString('en-IN')}% making charges) ≈ ${stockCostLabel(tradCostPerGram)}/g.\n${stockGrams.toLocaleString('en-IN')} g average stock × ${stockCostLabel(tradCostPerGram)}/g ≈ ${formatCurrency(stockGrams*tradCostPerGram)} in stock capital.`
+          :'Enter average stock, a gold value above ₹0 and making charges.';
+        if(rotationLabel&&hasStock){
           const yearly=stockGrams*rotations,monthly=yearly/12,daily=monthly/days;
-          if(title)title.textContent=`Sales needed at ${exact} rotations`;
-          txt2('waitYear',weight(yearly));txt2('waitYearNote',`${weight(stockGrams)} × ${exact} rotations`);
+          txt2('waitYear',weight(yearly));txt2('waitYearNote',`${weight(stockGrams)} × ${rotationLabel}`);
           txt2('waitMonth',weight(monthly));txt2('waitMonthNote',`${weight(yearly)} ÷ 12 months`);
           txt2('waitDay',weight(daily));txt2('waitDayNote',`${weight(monthly)} ÷ ${days} days`);
+          setWaitCalculation(waitCalculations.sales,[
+            `Year: ${weight(stockGrams)} average stock × ${rotationLabel} ≈ ${weight(yearly)}.`,
+            `Month: ${weight(yearly)} per year ÷ 12 months ≈ ${weight(monthly)}.`,
+            `Working day: ${weight(monthly)} per month ÷ ${days} working days ≈ ${weight(daily)}.`
+          ]);
         }else{
-          if(title)title.textContent='Sales needed to match the benchmark';
+          const message=!hasStock?'Enter an average retailer stock weight above zero.'
+            :!hasProfit?waitingInputHint.textContent
+            :benchmark===0?'Opportunity cost is 0%. Select a rotation scenario to calculate its sales target.'
+            :'Enter a profit margin above 0% or select a rotation scenario to calculate sales needed.';
           ['waitYear','waitMonth','waitDay'].forEach(id=>txt2(id,'—'));
-          ['waitYearNote','waitMonthNote','waitDayNote'].forEach(id=>txt2(id,'Needs a profit margin above 0%'));
+          txt2('waitYearNote',message);
+          txt2('waitMonthNote','');
+          txt2('waitDayNote','');
+          setWaitCalculation(waitCalculations.sales,[message]);
         }
+        renderActualSales({
+          stockGrams,workingDays:days,costPerGram:tradCostPerGram,
+          profitPerRotation:hasProfit?tradRoi:NaN,benchmark,breakEvenRotations,stockCapitalFormula
+        });
       }
       setVal('waitGoldPrice',v.goldPrice);setVal('waitMaking',v.makingCharges);setVal('waitMargin',v.margin);setVal('waitWeight',v.goldDisplayWeight);
       const purityEl=document.getElementById('waitGoldPurity');
       if(purityEl&&document.activeElement!==purityEl)purityEl.value=String(v.goldPurity);
       document.querySelectorAll('.ws-presets button').forEach(button=>button.setAttribute('aria-pressed',String(Number(button.dataset.weight)===Number(v.goldDisplayWeight))));
       const txt=(id,val)=>{const el=document.getElementById(id);if(el)el.textContent=val};
-      txt('waitCapitalValue',formatCurrency(tradCapital));txt('waitCapitalRate',`${formatDecimal(tradRoi)}%`);txt('waitCapitalProfit',formatCurrency(tradProfitPerSale));
+      waitingInputHint.hidden=hasProfit;
+      document.getElementById('waitTimeBenchmark').hidden=months==null;
+      document.getElementById('waitCases').hidden=months==null;
+      txt('waitCapitalValue',hasCost?formatCurrency(tradCapital):'—');txt('waitCapitalRate',values.waitRoi);txt('waitCapitalProfit',hasProfit?formatCurrency(tradProfitPerSale):'—');
       const capitalSeg=document.getElementById('waitCapitalSeg'),profitSeg=document.getElementById('waitProfitSeg');
-      if(capitalSeg&&profitSeg){capitalSeg.style.flexGrow=String(Math.max(tradCapital,0));profitSeg.style.flexGrow=String(Math.max(tradProfitPerSale,0))}
+      if(capitalSeg&&profitSeg){capitalSeg.style.flexGrow=String(hasCost?Math.max(tradCapital,0):0);profitSeg.style.flexGrow=String(hasProfit?Math.max(tradProfitPerSale,0):0)}
       const annualCost=tradCapital*benchmark/100,monthlyCost=annualCost/12;
-      txt('waitOppCapital',formatCurrency(tradCapital));txt('waitOppAnnual',formatCurrency(annualCost));
+      txt('waitOppCapital',hasCost?formatCurrency(tradCapital):'—');txt('waitOppAnnual',hasCost?formatCurrency(annualCost):'—');
       const rateField=document.getElementById('waitOppRateInput');
-      if(rateField&&document.activeElement!==rateField)rateField.value=formatDecimal(benchmark);
+      if(rateField&&document.activeElement!==rateField)rateField.value=String(benchmark);
       const oppMonthsEl=document.getElementById('waitOppMonths');
       if(oppMonthsEl){
         const expiry=months!=null?Math.max(1,Math.ceil(months)):null;
-        oppMonthsEl.innerHTML=Array.from({length:12},(_,index)=>{
+        oppMonthsEl.innerHTML=hasProfit?Array.from({length:12},(_,index)=>{
           const month=index+1,cost=monthlyCost*month,left=tradProfitPerSale-cost;
           const state=left<0?(month===expiry?'exhausted':'loss'):'';
           const remain=tradProfitPerSale-cost;
           return `<span class="${state}"><b class="${remain<0?'neg':''}">${remain<0?'−':''}${formatCurrency(Math.abs(remain))}</b><i></i><u>M${month}</u>${formatCurrency(cost)}</span>`;
-        }).join('');
+        }).join(''):'';
       }
     }
     Object.entries(values).forEach(([key,value])=>document.querySelectorAll(`[data-calc-value="${key}"]`).forEach(el=>el.textContent=value));
     renderMetalPriceCalculator(v);
-    try{localStorage.setItem('karatsBrochureCalculatorValues',JSON.stringify(v))}catch(e){}
+    try{localStorage.setItem('karatsBrochureCalculatorValues',JSON.stringify({...v,scenarioDefaultsVersion:1}))}catch(e){}
   }
   // Cloning a page keeps what was typed into an input but resets a select to its
   // default option, and html2canvas clones the page again, so the presenter's
@@ -1588,6 +2141,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     document.body.style.setProperty('--deck-top',`${top}px`);document.body.style.setProperty('--deck-scale',String(scale));document.body.style.setProperty('--deck-rendered-width',`${naturalWidth*scale}px`);
   }
   function showSlide(index){
+    hideWaitCalculation();
     if(!deckSlides.length)return;currentSlide=Math.max(0,Math.min(index,deckSlides.length-1));
     deckSlides.forEach((slide,i)=>slide.classList.toggle('presentation-active',i===currentSlide));
     deckIndicator.textContent=`Page ${currentSlide+1} of ${deckSlides.length}`;previousSlide.disabled=currentSlide===0;nextSlide.disabled=currentSlide===deckSlides.length-1;
@@ -1613,6 +2167,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     requestAnimationFrame(fitPresentationPage);
   }
   function exitPresentationDeck(){
+    hideWaitCalculation();
     if(document.body.classList.contains('presentation-expanded'))collapsePresentationDeck();
     document.body.classList.remove('presentation-deck');presentationControls.hidden=true;deckSlides.forEach(slide=>slide.classList.remove('presentation-active'));
     document.body.style.removeProperty('--deck-scale');document.body.style.removeProperty('--deck-top');
@@ -1645,9 +2200,9 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     applyCalculatorValues(latestCalculatorValues);
     document.querySelectorAll('.calculator-presentation-page iframe').forEach(frame=>frame.contentWindow.postMessage({type:'karats-set-values',values:latestCalculatorValues},'*'));
   }
-  Object.entries({waitGoldPrice:'goldPrice',waitMaking:'makingCharges',waitMargin:'margin',waitWeight:'goldDisplayWeight'}).forEach(([id,key])=>{
+  Object.entries({...waitingInputs,waitWeight:'goldDisplayWeight'}).forEach(([id,key])=>{
     const field=document.getElementById(id);
-    if(field)field.addEventListener('input',()=>{const entered=Number(field.value);if(!Number.isFinite(entered)||entered<0)return;latestCalculatorValues[key]=entered;pushCalculatorValues()});
+    if(field)field.addEventListener('input',()=>{if(field.validity.badInput||field.valueAsNumber<0)return;latestCalculatorValues[key]=field.value===''&&id in waitingInputs?'':Number(field.value);pushCalculatorValues()});
   });
   const waitOppRate=document.getElementById('waitOppRateInput');
   if(waitOppRate)waitOppRate.addEventListener('input',()=>{
@@ -1657,8 +2212,33 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     latestCalculatorValues.opportunityRate=entered;
     pushCalculatorValues();
   });
-  const waitStock=document.getElementById('waitStock');
-  if(waitStock)waitStock.addEventListener('input',()=>applyCalculatorValues(latestCalculatorValues));
+  waitStock.addEventListener('input',()=>applyCalculatorValues(latestCalculatorValues));
+  const waitStockUnitButtons=waitStockUnit.querySelectorAll('button');
+  waitStockUnitButtons.forEach(button=>button.addEventListener('click',()=>{
+    if(button.getAttribute('aria-pressed')==='true')return;
+    waitStockUnitButtons.forEach(option=>option.setAttribute('aria-pressed',String(option===button)));
+    waitStock.value='';
+    waitStock.setAttribute('aria-label',`Average retailer stock in ${button.textContent.toLowerCase()}`);
+    applyCalculatorValues(latestCalculatorValues);
+  }));
+  const waitActualSales=document.getElementById('waitActualSales');
+  waitActualSales.addEventListener('input',()=>applyCalculatorValues(latestCalculatorValues));
+  document.querySelectorAll('#waitActualUnit button,#waitActualPeriod button').forEach(button=>{
+    button.addEventListener('click',()=>{
+      if(button.getAttribute('aria-pressed')==='true')return;
+      if(button.parentElement.id==='waitActualUnit')waitActualSales.value='';
+      button.parentElement.querySelectorAll('button').forEach(option=>{
+        option.setAttribute('aria-pressed',String(option===button));
+      });
+      applyCalculatorValues(latestCalculatorValues);
+    });
+  });
+  waitTargetCards.addEventListener('click',event=>{
+    const card=event.target.closest('.wt-card');
+    if(!card)return;
+    selectedWaitRotations=card.dataset.rotationOption==='break-even'?null:Number(card.dataset.rotations);
+    applyCalculatorValues(latestCalculatorValues);
+  });
   document.querySelectorAll('.wsal-days button').forEach(button=>button.addEventListener('click',()=>{
     document.querySelectorAll('.wsal-days button').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
     applyCalculatorValues(latestCalculatorValues);
@@ -1699,6 +2279,10 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     document.querySelectorAll('.calculator-presentation-page iframe').forEach(frame=>{if(frame.contentWindow!==event.source)frame.contentWindow.postMessage({type:'karats-set-values',values:latestCalculatorValues},'*')});
   });
   document.addEventListener('keydown',event=>{
+    if((event.key==='ArrowUp'||event.key==='ArrowDown')&&event.target.matches('.ws-fields input[type="number"],input[data-metal-rate],#waitActualSales')){
+      event.preventDefault();
+      return;
+    }
     if(!document.body.classList.contains('presentation-deck')||event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
     if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();showSlide(currentSlide+1)}
     if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();showSlide(currentSlide-1)}
