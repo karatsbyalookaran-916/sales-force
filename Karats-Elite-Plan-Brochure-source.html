@@ -113,44 +113,61 @@ h2.section{font-family:'Cormorant';font-weight:700;font-size:25pt;line-height:1.
 .cover-page .tagline{font-size:28pt;margin-top:8mm;}
 
 /* ---------- retailer reality page ---------- */
-.smart-outcomes-page .p1prob{display:flex;flex-direction:column;justify-content:center;gap:20px;height:100%;padding:38px 48px;}
+.smart-outcomes-page .p1prob{display:flex;flex-direction:column;justify-content:center;gap:12px;height:100%;padding:27px 38px;}
 .smart-outcomes-page h1{margin:0;font-size:46px;line-height:1.04;}
-.smart-outcomes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
-.smart-outcomes article{padding:15px;background:#f5f0ff;border:1px solid #d8caf3;}
-.smart-outcomes article:first-child{background:#35166e;border-color:#35166e;color:#fff;}
-.smart-outcomes h2{font:700 24px/1.12 'Cormorant',serif;}
-.smart-outcomes p{margin-top:7px;color:#5b4d76;font-size:15px;line-height:1.4;}
-.smart-outcomes article:first-child p{color:#ede5ff;}
-.smart-outcomes-question{padding:14px 17px;border-left:4px solid #6f3fc3;background:#ede5ff;color:#35166e;font-size:21px;font-weight:700;line-height:1.3;}
-:is(.stock-return-page,.stock-reduction-page) .p1prob{display:flex;flex-direction:column;justify-content:center;gap:24px;height:100%;padding:48px 56px;}
-:is(.stock-return-page,.stock-reduction-page) h1{margin:0;font-size:46px;line-height:1.04;}
-.stock-return-metrics{display:grid;gap:16px;}
+.smart-outcomes-page .smart-outcomes-intro{max-width:none;margin:0;font-size:18px;}
+.smart-outcomes-reassurance{padding:10px 14px;border-left:3px solid #7a4fc0;background:#f5f0ff;font-size:15px;font-weight:700;}
+.stock-return-page .p1prob{display:flex;flex-direction:column;justify-content:center;gap:16px;height:100%;padding:34px 48px;}
+.stock-return-page h1{margin:0;font-size:46px;line-height:1.04;}
+.stock-return-metrics{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+.stock-return-metrics .stock-return-weight{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:12px;background:#f5f0ff;}
+.stock-return-metrics .stock-return-total{justify-self:center;width:60%;background:#35166e;color:white;}
+.stock-return-branches{display:grid;position:relative;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px;}
+.stock-return-branches::before{content:"";position:absolute;top:0;left:calc(25% - 3px);right:calc(25% - 3px);height:12px;border:2px solid #936cca;border-bottom:0;}
+.stock-return-total::after{content:"";position:absolute;top:100%;left:50%;height:16px;border-left:2px solid #936cca;}
+.stock-return-metrics .stock-return-weight strong{grid-column:2;grid-row:1/3;margin:0;font-size:32px;}
+.stock-return-metrics .stock-return-weight h2{font-size:21px;}
+.stock-return-weight small{grid-column:1;}
+.stock-return-weight h2{font-size:20px;}
+.stock-return-weight strong{font-size:32px;}
+.stock-return-weight small{display:block;min-height:1.3em;margin-top:4px;font-size:15px;font-weight:700;line-height:1.3;color:#5b348f;}
+body.presentation-expanded > .stock-return-page .stock-return-weight small{font-size:19px;}
+.stock-return-metrics .stock-return-result{grid-column:1/-1;}
 .stock-return-metrics article{min-width:0;padding:25px 27px;}
 .stock-return-metrics h2{font:700 27px/1.1 'Cormorant',serif;}
 .stock-return-metrics strong{display:block;margin-top:10px;font-size:48px;line-height:1.1;overflow-wrap:anywhere;}
 .stock-return-metrics p{margin-top:9px;font-size:16px;line-height:1.35;}
 .stock-return-metrics p:empty{display:none;}
 .stock-return-inventory{border-left:4px solid #7a4fc0;background:#f5f0ff;}
-.stock-return-metrics .stock-return-calculation{font-weight:700;}
+.stock-return-metrics .stock-return-calculation{font-weight:700;color:#5b348f;}
+.stock-return-periods{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;margin-top:12px;align-items:baseline;}
+.stock-return-periods>div+div{padding-left:14px;border-left:1px solid #7954ab;}
+.stock-return-periods span{display:block;color:#ede5ff;font-size:15px;}
+.stock-return-metrics .stock-return-periods strong{margin-top:4px;font-size:29px;}
+.stock-return-metrics .stock-return-periods #stockDecisionDaily{font-size:40px;}
 .stock-return-result{background:#35166e;color:#fff;}
 .stock-return-result p{color:#ede5ff;}
 .stock-return-result[data-outcome="shortfall"] strong{color:#ffd2dc;}
 .stock-return-result[data-outcome="surplus"] strong{color:#c8f4de;}
+.stock-target-options{text-align:center;}
+.stock-target-options h2{font:700 28px/1.1 'Cormorant',serif;}
+.stock-target-options>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center;margin-top:8px;}
+.stock-target-options p{padding:10px;background:#ede5ff;font-size:16px;line-height:1.3;}
+.stock-target-options strong{display:block;font-size:19px;overflow-wrap:anywhere;}
 .stock-return-decision{display:grid;gap:12px;margin-top:8px;text-align:center;}
 .stock-return-decision-lead{font-size:24px;font-weight:700;line-height:1.2;}
 .stock-return-buy-first{padding:18px 22px;border:1px solid #d8caf3;background:#f5f0ff;}
 .stock-return-buy-first h2{font:700 46px/1.08 'Cormorant',serif;}
 .stock-return-buy-first p{max-width:850px;margin:8px auto 0;font-size:18px;font-weight:700;line-height:1.4;}
-.stock-reduction-heading{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;}
-.stock-reduction-current{min-width:140px;max-width:240px;padding:12px 16px;border-left:4px solid #7a4fc0;background:#f5f0ff;}
-.stock-reduction-current span{display:block;color:#5b4d76;font-size:14px;font-weight:700;}
-.stock-reduction-current strong{display:block;margin-top:4px;font-size:30px;line-height:1.1;overflow-wrap:anywhere;}
-.stock-reduction-page .intro{margin:0;max-width:none;font-size:18px;}
+.smart-replacement .intro{margin:0;max-width:none;font-size:16px;}
+.smart-replacement .intro:empty{display:none;}
 .stock-reduction{padding:16px 22px;border:1px solid #d8caf3;background:#fff;}
-.stock-reduction-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;}
-.stock-reduction-controls label{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700;}
-.stock-reduction input[type="number"]{width:64px;padding:4px 6px;border:1px solid #c3a9ff;color:#35166e;font:inherit;}
-.stock-reduction-controls input[type="range"]{width:100%;min-width:0;accent-color:#6f3fc3;cursor:pointer;}
+.stock-reduction-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:0 0 8px;padding:9px 12px;background:#f5f0ff;}
+.stock-reduction-toolbar[hidden],.stock-reduction-controls[hidden]{display:none;}
+.stock-reduction-controls{display:flex;flex:1 1 430px;align-items:center;gap:8px;min-width:0;}
+.stock-reduction-controls label{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700;white-space:nowrap;}
+.smart-replacement input[type="number"]{width:64px;padding:4px 6px;border:1px solid #c3a9ff;color:#35166e;font:inherit;}
+.stock-reduction-controls input[type="range"]{flex:1;min-width:56px;accent-color:#6f3fc3;cursor:pointer;}
 .stock-reduction-presets{display:flex;gap:5px;}
 .stock-reduction-presets button{padding:5px 8px;border:1px solid #c3a9ff;background:#fff;color:#35166e;font:700 13px 'Jost',sans-serif;cursor:pointer;}
 .stock-reduction-presets button[aria-pressed="true"]{border-color:#4c2394;background:#ede5ff;}
@@ -159,38 +176,49 @@ h2.section{font-family:'Cormorant';font-weight:700;font-size:25pt;line-height:1.
 .stock-reduction-metrics h2{font-size:16px;line-height:1.2;}
 .stock-reduction-metrics strong{display:block;margin-top:8px;font-size:25px;line-height:1.12;overflow-wrap:anywhere;}
 .stock-reduction-metrics small,.stock-reduction-metrics p{display:block;margin-top:5px;color:#5b4d76;font-size:13px;line-height:1.3;}
-.stock-reduction-same-weight{margin-top:10px;padding-top:7px;border-top:1px solid #d8caf3;}
-.stock-reduction-same-weight b{color:#35166e;}
+.stock-reduction-budget{margin-top:8px;padding:8px 12px;border:1px solid #d8caf3;border-left:4px solid #7a4fc0;background:#f5f0ff;color:#35166e;font-size:14px;}
+.stock-reduction-budget h2{font-size:15px;font-weight:700;line-height:1.3;}
+.stock-reduction-budget p{margin:4px 0 0;color:#5b4d76;}
+.stock-reduction-budget b{color:#35166e;font-size:18px;}
 .stock-reduction-metrics .stock-reduction-net{background:#35166e;color:#fff;}
 .stock-reduction-metrics .stock-reduction-net strong{font-size:32px;}
 .stock-reduction-metrics .stock-reduction-net p{color:#ede5ff;}
-.stock-reduction-rate{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:8px;color:#5b4d76;font-size:13px;font-weight:700;}
+.stock-reduction-rate{display:flex;align-items:center;gap:4px;color:#5b4d76;font-size:13px;font-weight:700;white-space:nowrap;}
 .stock-reduction-rate input[type="number"]{width:88px;}
-.stock-reduction-daily{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:14px;padding:10px 12px;border-top:1px solid #d8caf3;color:#35166e;font-size:15px;}
+.smart-addition{padding:16px 22px;border:1px solid #d8caf3;background:#f5f0ff;}
+.smart-addition h2{font-size:24px;}
+.smart-addition label{display:inline-flex;align-items:center;gap:6px;margin-top:12px;}
+.smart-addition p{margin-top:10px;}
+.smart-addition strong{margin-left:8px;color:#35166e;font-size:28px;}
+.stock-reduction-daily{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding:8px 12px;background:#f5f0ff;color:#35166e;font-size:15px;}
+.stock-reduction-daily b{font-size:18px;}
 .stock-reduction-note{margin-top:8px;color:#5b4d76;font-size:14px;line-height:1.3;}
-body.presentation-expanded > :is(.stock-return-page,.stock-reduction-page) .p1prob{gap:30px;padding:42px 58px;}
-body.presentation-expanded > :is(.stock-return-page,.stock-reduction-page) h1{font-size:62px;}
-body.presentation-expanded > .stock-return-page .stock-return-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;}
-body.presentation-expanded > .stock-return-page .stock-return-metrics article{padding:32px;}
-body.presentation-expanded > .stock-return-page .stock-return-metrics h2{font-size:37px;}
-body.presentation-expanded > .stock-return-page .stock-return-metrics strong{font-size:72px;}
+body.presentation-expanded > .stock-return-page{min-height:970px;}
+body.presentation-expanded > .stock-return-page .stock-target-options h2{font-size:34px;}
+body.presentation-expanded > .stock-return-page .stock-target-options strong{font-size:24px;}
+body.presentation-expanded > .stock-return-page .stock-target-options p{font-size:19px;}
+body.presentation-expanded > .stock-return-page .p1prob{gap:9px;padding:20px 58px;}
+body.presentation-expanded > .stock-return-page h1{font-size:62px;}
+body.presentation-expanded > .stock-return-page .stock-return-metrics{gap:12px;}
+body.presentation-expanded > .stock-return-page .stock-return-metrics article{padding:10px 22px;}
+body.presentation-expanded > .stock-return-page .stock-return-metrics h2{font-size:30px;}
+body.presentation-expanded > .stock-return-page .stock-return-metrics strong{font-size:48px;}
+body.presentation-expanded > .stock-return-page .stock-return-periods{margin-top:6px;}
+body.presentation-expanded > .stock-return-page .stock-return-periods span{font-size:19px;}
+body.presentation-expanded > .stock-return-page .stock-return-periods strong{font-size:38px;}
+body.presentation-expanded > .stock-return-page .stock-return-periods #stockDecisionDaily{font-size:52px;}
 body.presentation-expanded > .stock-return-page .stock-return-metrics p{font-size:21px;}
 body.presentation-expanded > .stock-return-page .stock-return-decision-lead{font-size:32px;}
-body.presentation-expanded > .stock-return-page .stock-return-buy-first{padding:22px 28px;}
+body.presentation-expanded > .stock-return-page .stock-return-buy-first{padding:12px 28px;}
 body.presentation-expanded > .stock-return-page .stock-return-buy-first h2{font-size:62px;}
 body.presentation-expanded > .stock-return-page .stock-return-buy-first p{font-size:24px;}
-body.presentation-expanded > .stock-reduction-page .intro{font-size:24px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-current{min-width:220px;max-width:320px;padding:16px 20px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-current span{font-size:18px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-current strong{font-size:42px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction{padding:28px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-controls label{font-size:20px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-metrics{gap:16px;margin-top:18px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-metrics article{padding:20px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-metrics h2{font-size:24px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-metrics strong{font-size:42px;}
-body.presentation-expanded > .stock-reduction-page .stock-reduction-net strong{font-size:56px;}
-body.presentation-expanded > .stock-reduction-page :is(.stock-reduction-metrics small,.stock-reduction-metrics p,.stock-reduction-rate,.stock-reduction-daily,.stock-reduction-note){font-size:18px;}
+body.presentation-expanded > .smart-outcomes-page .smart-replacement .intro{font-size:19px;}
+body.presentation-expanded > .smart-outcomes-page .stock-reduction-daily{font-size:18px;}
+body.presentation-expanded > .smart-outcomes-page .stock-reduction-daily b{font-size:23px;}
+body.presentation-expanded > .smart-outcomes-page .stock-reduction-metrics{gap:14px;}
+body.presentation-expanded > .smart-outcomes-page .stock-reduction-metrics h2{font-size:19px;}
+body.presentation-expanded > .smart-outcomes-page .stock-reduction-metrics strong{font-size:32px;}
+body.presentation-expanded > .smart-outcomes-page .stock-reduction-net strong{font-size:40px;}
 
 /* ---------- the economics of waiting ---------- */
 .wait-scenario{margin-top:5mm;padding:3.5mm 4mm;border:.6pt solid #d7c4ff;background:#fcfbff;}
@@ -303,10 +331,7 @@ input[data-metal-rate]::-webkit-outer-spin-button,
 .wait-sales{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:3mm;margin-top:2.4mm;padding:2.6mm 3.8mm;border:.6pt solid #cbb5f1;background:#f5f0ff;}
 .wsal-inputs{display:flex;min-width:0;flex-direction:column;justify-content:center;gap:1.6mm;}
 .wsal-inputs>strong{color:#35166e;font-family:'Cormorant';font-size:12pt;font-weight:700;}
-.wsal-controls{display:flex;flex-direction:column;align-items:flex-start;gap:1.6mm;}
-.wsal-inputs label,.wsal-days{display:flex;align-items:center;gap:1.6mm;color:#4c2394;font-size:6.6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;}
-.wsal-inputs input{width:15mm;height:6mm;border:.6pt solid #c3a9ff;background:#fff;color:#35166e;font:700 9pt 'Jost';text-align:center;outline:none;}
-.wsal-inputs label b{font-size:7.6pt;letter-spacing:0;}
+.wsal-days{display:flex;align-items:center;gap:6px;color:#4c2394;font-weight:700;white-space:nowrap;}
 .wsal-days button{min-width:8mm;height:5.4mm;border:.6pt solid #c3a9ff;background:#fff;color:#4c2394;font:800 7.6pt 'Jost';cursor:pointer;}
 .wsal-days button[aria-pressed="true"]{background:#35166e;border-color:#35166e;color:#fff;}
 .wsal-out{display:flex;min-width:0;flex-direction:column;justify-content:center;padding:3mm 3.4mm;border:.6pt solid #d8caf3;background:#fff;}
@@ -721,14 +746,22 @@ body.presentation-expanded .brochure-slide-1 .tagline{font-size:40px;margin-top:
 @media print{.wait-calc-button,.wait-calc-popup{display:none!important;}}
 .waiting-results-page .wait-sales{grid-template-columns:repeat(3,minmax(0,1fr));}
 .waiting-results-page .wsal-inputs{grid-column:1/-1;}
-.waiting-results-page .wsal-controls{flex-direction:row;flex-wrap:wrap;align-items:center;gap:14px;}
-.wait-stock-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;}
-.wait-stock-controls input{width:72px;}
+.retailer-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px 14px;border:1px solid #cbb5f1;background:#f5f0ff;}
+.retailer-stock,.wait-actual-controls{display:grid;grid-template-rows:26px auto auto;gap:4px;min-width:0;}
+.retailer-stock{padding-right:15px;border-right:1px solid #cbb5f1;}
+.wait-actual-controls{padding-left:15px;}
+.retailer-stock-filters,.wait-actual-fields{display:flex;justify-content:space-between;gap:6px;align-items:center;}
+.retailer-inputs .wait-actual-toggle button{padding-inline:5px;font-size:12px;white-space:nowrap;}
+.retailer-inputs .wsal-days{gap:4px;letter-spacing:0;font-size:11px;}
+.retailer-inputs .wait-actual-entry{width:100%;}
+.retailer-inputs .wait-actual-entry input{flex:1;min-width:0;font-size:20px;height:34px;}
+.retailer-inputs .wait-actual-entry span{font-size:14px;}
+.retailer-inputs .wait-actual-title{line-height:1.1;}
+.retailer-inputs .wait-actual-field-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
+.retailer-inputs .wsal-days button{height:26px;font-size:13px;}
 .waiting-results-page .wsal-out strong{font-size:26px;white-space:normal;overflow-wrap:anywhere;}
 .wait-actual{margin-top:8px;padding:8px 12px;border:.6pt solid #cbb5f1;background:#f5f0ff;}
-.wait-actual-controls{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;}
 .wait-actual-title{color:#35166e;font-family:'Cormorant';font-size:21px;font-weight:700;}
-.wait-actual-fields{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px;}
 .wait-actual-field-label{display:block;margin-bottom:3px;color:#5b4d76;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;}
 .wait-actual-entry{display:flex;align-items:center;border:1px solid #a888e0;border-radius:5px;background:#fff;}
 .wait-actual-entry:focus-within{border-color:#4c2394;box-shadow:0 0 0 1px #4c2394;}
@@ -736,14 +769,14 @@ body.presentation-expanded .brochure-slide-1 .tagline{font-size:40px;margin-top:
 .wait-actual-entry span{padding:0 7px;border-left:1px solid #e3daf5;color:#5b4d76;font-size:11px;font-weight:700;white-space:nowrap;}
 .wait-actual-toggle{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid #c3a9ff;border-radius:5px;background:#ebe1fd;}
 .wait-actual-toggle button{min-height:24px;padding:0 8px;border:1px solid transparent;border-radius:3px;background:transparent;color:#4c2394;font:600 13px 'Jost',sans-serif;cursor:pointer;}
-:is(#waitStockUnit,#waitActualUnit) button[aria-pressed="true"]{border-color:#9871dc;background:#fff;color:#35166e;}
+:is(#waitStockUnit,#waitActualUnit) button[aria-pressed="true"]{border-color:#35166e;background:#35166e;color:#fff;}
 #waitActualPeriod button[aria-pressed="true"]{background:#35166e;color:#fff;}
 .wait-actual-toggle button:focus-visible{position:relative;outline:2px solid #6f3fc3;outline-offset:1px;}
-.wait-actual-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:8px;}
+.wait-actual-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-top:6px;}
 .wait-actual-metrics .wait-pace{grid-column:1/-1;margin:0;color:#35166e;font-size:14px;font-weight:700;}
 .wait-actual-metrics .wsal-out{justify-content:flex-start;padding:6px 10px;}
 .wait-actual-metrics .wsal-out strong{font-size:23px;}
-.wait-cost{grid-column:1/-1;padding:6px 10px;border:.6pt solid #d8caf3;background:#fff;}
+.wait-cost{grid-column:1/-1;padding:4px 10px;border:.6pt solid #d8caf3;background:#fff;}
 .wait-cost-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;color:#35166e;}
 .wait-cost-heading strong{font-size:14px;}
 .wait-cost-heading small{color:#5b4d76;font-size:11px;}
@@ -803,7 +836,8 @@ body.presentation-expanded > .waiting-results-page :is(.wt-card .r,.wt-card .mat
 body.presentation-expanded > .waiting-results-page .wt-card{padding:9px 12px;}
 body.presentation-expanded > .waiting-results-page .wait-sales{grid-template-columns:auto repeat(3,minmax(0,1fr));}
 body.presentation-expanded > .waiting-results-page .wsal-inputs{grid-column:auto;}
-body.presentation-expanded > .waiting-results-page .wsal-controls{flex-direction:column;align-items:flex-start;gap:6px;}
+body.presentation-expanded > .waiting-results-page .retailer-inputs{padding:8px 18px;}
+body.presentation-expanded > .waiting-results-page .retailer-inputs .wait-actual-toggle button{padding-inline:12px;font-size:16px;}
 body.presentation-expanded > .waiting-results-page .wsal-out strong{font-size:34px;}
 body.presentation-expanded > .waiting-results-page .wait-actual{padding:8px 20px;}
 body.presentation-expanded > .waiting-results-page .wait-actual-title{font-size:26px;}
@@ -821,13 +855,10 @@ body.presentation-expanded > .waiting-results-page .wait-cost-period strong{font
   }
 }
 
-body.presentation-expanded > .smart-outcomes-page .p1prob{gap:26px;padding:42px 58px;}
-body.presentation-expanded > .smart-outcomes-page h1{font-size:62px;}
-body.presentation-expanded > .smart-outcomes-page .smart-outcomes{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;}
-body.presentation-expanded > .smart-outcomes-page .smart-outcomes article{padding:20px;}
-body.presentation-expanded > .smart-outcomes-page .smart-outcomes h2{font-size:31px;}
-body.presentation-expanded > .smart-outcomes-page .smart-outcomes p{font-size:19px;}
-body.presentation-expanded > .smart-outcomes-page .smart-outcomes-question{padding:18px 24px;font-size:28px;}
+body.presentation-expanded > .smart-outcomes-page .p1prob{gap:12px;padding:24px 44px;}
+body.presentation-expanded > .smart-outcomes-page h1{font-size:50px;}
+body.presentation-expanded > .smart-outcomes-page .smart-outcomes-intro{font-size:22px;}
+body.presentation-expanded > .smart-outcomes-page .smart-outcomes-reassurance{font-size:18px;}
 
 body.presentation-expanded > .strategy-page{min-height:920px;}
 body.presentation-expanded .brochure-slide-4 .p1body{padding:28px 54px 20px;height:100%;overflow:hidden;}
@@ -1136,33 +1167,30 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
       <p class="wait-guide">“Net” shows the difference from the opportunity cost rate. At 0% net, you match that rate.</p>
       <div class="wt-cards" id="waitTargetCards" role="group" aria-label="Annual rotations for the sales calculation"></div>
     </div>
-    <div class="wait-sales" id="waitSales">
-      <div class="wsal-inputs"><strong data-wait-calc="sales" data-calc-label="Sales needed"><span id="waitSalesTitle" aria-live="polite">Sales needed to cover opportunity cost</span></strong>
-        <div class="wsal-controls">
-          <div class="wait-stock-controls">
-            <label>Average retailer stock <input id="waitStock" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-label="Average retailer stock in kilograms"></label>
+    <div class="retailer-inputs">
+      <div class="retailer-stock">
+        <label class="wait-actual-title" for="waitStock">Average retailer stock</label>
+        <div class="wait-actual-entry">
+          <input id="waitStock" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-label="Average retailer stock in kilograms">
+          <span id="waitStockBasis" data-calculated-copy>kg</span>
+        </div>
+        <div class="retailer-stock-filters">
             <div class="wait-actual-toggle" id="waitStockUnit" role="group" aria-label="Average retailer stock weight unit">
               <button type="button" value="g" aria-pressed="false">Grams</button>
               <button type="button" value="kg" aria-pressed="true">Kilograms</button>
             </div>
-          </div>
-        <div class="wsal-days" role="group" aria-label="Working days a month"><span>Working days a month</span><button type="button" data-days="25" aria-pressed="true">25</button><button type="button" data-days="30" aria-pressed="false">30</button></div></div>
+
+          <div class="wsal-days" role="group" aria-label="Working days a month"><span>Working days a month</span><button type="button" data-days="25" aria-pressed="true">25</button><button type="button" data-days="30" aria-pressed="false">30</button></div>
+        </div>
       </div>
-      <div class="wsal-out"><span>Yearly sales</span><strong id="waitYear">—</strong><small id="waitYearNote"></small></div>
-      <div class="wsal-out"><span>Monthly sales</span><strong id="waitMonth">—</strong><small id="waitMonthNote"></small></div>
-      <div class="wsal-out daily"><span>Daily sales</span><strong id="waitDay">—</strong><small id="waitDayNote"></small><small id="waitDayGuide"></small></div>
-    </div>
-    <div class="wait-actual" role="region" aria-label="Actual sales compared with break-even">
       <div class="wait-actual-controls">
-        <strong class="wait-actual-title" data-wait-calc="actual" data-calc-label="Average sales">Average sales</strong>
+        <strong class="wait-actual-title" data-wait-calc="actual" data-calc-label="Average retailer sales">Average retailer sales</strong>
+        <div class="wait-actual-entry">
+          <label class="wait-actual-field-label" for="waitActualSales">Weight sold</label>
+          <input id="waitActualSales" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="waitActualBasis">
+          <span id="waitActualBasis">g / month</span>
+        </div>
         <div class="wait-actual-fields">
-          <div>
-            <label class="wait-actual-field-label" for="waitActualSales">Weight sold</label>
-            <div class="wait-actual-entry">
-              <input id="waitActualSales" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="waitActualBasis">
-              <span id="waitActualBasis">g / month</span>
-            </div>
-          </div>
           <div>
             <span class="wait-actual-field-label" id="waitActualUnitLabel">Weight unit</span>
             <div class="wait-actual-toggle" id="waitActualUnit" role="group" aria-labelledby="waitActualUnitLabel">
@@ -1177,6 +1205,14 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
           </div>
         </div>
       </div>
+    </div>
+    <div class="wait-sales" id="waitSales">
+      <div class="wsal-inputs"><strong data-wait-calc="sales" data-calc-label="Sales needed"><span id="waitSalesTitle" aria-live="polite">Sales needed to cover opportunity cost</span></strong></div>
+      <div class="wsal-out"><span>Yearly sales</span><strong id="waitYear">—</strong><small id="waitYearNote"></small></div>
+      <div class="wsal-out"><span>Monthly sales</span><strong id="waitMonth">—</strong><small id="waitMonthNote"></small></div>
+      <div class="wsal-out daily"><span>Daily sales</span><strong id="waitDay">—</strong><small id="waitDayNote"></small><small id="waitDayGuide"></small></div>
+    </div>
+    <div class="wait-actual" role="region" aria-label="Actual sales compared with break-even">
       <div class="wait-actual-metrics" aria-live="polite">
         <p class="wait-guide wait-pace" id="waitSalesPace"></p>
         <div class="wsal-out"><span>Actual vs break-even rotation</span><strong id="waitActualRotation">—</strong><small id="waitActualRotationNote"></small><small id="waitActualRotationGuide"></small></div>
@@ -1202,12 +1238,12 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
         </div>
         <div class="wait-cost wait-stock-target" role="group" aria-labelledby="waitStockTargetHeading">
           <div class="wait-cost-heading">
-            <strong data-wait-calc="stockTarget" data-calc-label="Stock level at your target"><span id="waitStockTargetHeading">How much stock can your current sales support?</span></strong>
+            <strong data-wait-calc="stockTarget" data-calc-label="Sales-Supported Stock"><span id="waitStockTargetHeading">How much stock can your current sales support?</span></strong>
             <small>Assumes the same sales pace and profit margin</small>
           </div>
           <div class="wait-cost-periods">
-            <div class="wait-cost-period"><span>Average stock today</span><strong id="waitStockToday">—</strong></div>
-            <div class="wait-cost-period"><span id="waitStockTargetLabel">Stock level at your target</span><strong id="waitStockAtTarget">—</strong></div>
+            <div class="wait-cost-period"><span>Average retailer stock</span><strong id="waitStockToday">—</strong></div>
+            <div class="wait-cost-period"><span>Sales-Supported Stock</span><strong id="waitStockAtTarget">—</strong></div>
             <div class="wait-cost-period"><span id="waitStockGapLabel">Stock difference</span><strong id="waitStockTargetGap">—</strong></div>
           </div>
           <p class="wait-guide" id="waitStockTargetGuide"></p>
@@ -1221,21 +1257,46 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
 <div class="page stock-return-page" data-inserted-slide aria-labelledby="stockReturnHeading">
   <div class="p1prob">
     <div class="kicker-row"><div class="eyebrow">The Economics of Waiting</div><div class="rule"></div></div>
-    <h1 id="stockReturnHeading" data-calculated-copy>How much dead inventory are you holding for display?</h1>
+    <h1 id="stockReturnHeading" data-calculated-copy>How much dead stock are you holding for display?</h1>
     <div class="stock-return-metrics" data-calculated-copy>
-      <article class="stock-return-inventory">
-        <h2>Estimated dead inventory</h2>
-        <strong id="stockDecisionDeadInventory">—</strong>
+      <article class="stock-return-weight stock-return-total">
+        <h2>Average display stock</h2>
+        <strong id="stockDecisionAverageStock">—</strong>
+      </article>
+      <div class="stock-return-branches">
+        <article class="stock-return-weight stock-return-inventory">
+          <h2>Estimated dead stock</h2>
+          <strong id="stockDecisionDeadInventory">—</strong>
+          <small id="stockDecisionDeadShare"></small>
+        </article>
+        <article class="stock-return-weight">
+          <h2>Sales-Supported Stock</h2>
+          <strong id="stockDecisionWorkingStock">—</strong>
+          <small id="stockDecisionWorkingShare"></small>
+        </article>
+      </div>
+      <div style="grid-column:1/-1">
         <p id="stockDecisionInventoryNote"></p>
         <p class="stock-return-calculation" id="stockDecisionExcessCapital"></p>
-      </article>
+      </div>
       <article class="stock-return-result" id="stockDecisionResult">
-        <h2 id="stockDecisionDailyLabel">Estimated result per working day</h2>
-        <strong id="stockDecisionDaily">—</strong>
+        <h2 id="stockDecisionDailyLabel">Estimated result against your target</h2>
+        <div class="stock-return-periods">
+          <div><span>Per working day</span><strong id="stockDecisionDaily">—</strong></div>
+          <div><span>Per month</span><strong id="stockDecisionMonthly">—</strong></div>
+          <div><span>Per year</span><strong id="stockDecisionAnnual">—</strong></div>
+        </div>
         <p id="stockDecisionDailyNote"></p>
-        <p class="stock-return-calculation" id="stockDecisionDailyFormula"></p>
       </article>
     </div>
+    <section class="stock-target-options" id="stockTargetOptions" data-calculated-copy hidden>
+      <h2>What would it take to close this gap?</h2>
+      <div>
+        <p><strong id="stockSalesIncrease"></strong><span id="stockSalesChange"></span></p>
+        <b>OR</b>
+        <p><strong id="stockDisplayDecrease"></strong><span id="stockDisplayChange"></span></p>
+      </div>
+    </section>
     <div class="stock-return-decision">
       <p class="stock-return-decision-lead">All this begins with one big decision.</p>
       <div class="stock-return-buy-first">
@@ -1303,42 +1364,58 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
 
 <div class="page smart-outcomes-page" data-inserted-slide aria-labelledby="smartOutcomesHeading">
   <div class="p1prob">
-    <h1 id="smartOutcomesHeading" data-copy-key="smart-outcomes-heading">What the KARATS SMART Cycle Solves</h1>
-    <div class="smart-outcomes">
-      <article>
-        <h2 data-copy-key="smart-benefit-capital-heading">Keep less capital tied up in gold</h2>
-        <p data-copy-key="smart-benefit-capital-copy">Display designs in SMART silver and commit gold once the customer orders.</p>
-      </article>
-      <article>
-        <h2 data-copy-key="smart-benefit-price-heading">Shorten your exposure to gold-price changes</h2>
-        <p data-copy-key="smart-benefit-price-copy">Buy gold closer to the time of sale, so less gold sits in stock while market prices move.</p>
-      </article>
-      <article>
-        <h2 data-copy-key="smart-benefit-security-heading">Keep less high-value gold on display</h2>
-        <p data-copy-key="smart-benefit-security-copy">Use SMART silver for more of the showcase, reducing the gold value exposed on the shop floor.</p>
-      </article>
-      <article>
-        <h2 data-copy-key="smart-benefit-holding-heading">Reduce the cost of carrying gold stock</h2>
-        <p data-copy-key="smart-benefit-holding-copy">Holding less finished gold can lower the insurance, storage, and handling costs tied to that stock.</p>
-      </article>
-      <article>
-        <h2 data-copy-key="smart-benefit-production-heading">Make production costs easier to plan</h2>
-        <p data-copy-key="smart-benefit-production-copy">Agree on the design and specifications before production, then group compatible confirmed orders where possible.</p>
-      </article>
-      <article>
-        <h2 data-copy-key="smart-benefit-choice-heading">Offer more designs at more price points</h2>
-        <p data-copy-key="smart-benefit-choice-copy">Use one display design to quote different weights and purities, giving customers options within their budget.</p>
-      </article>
-      <article>
-        <h2 data-copy-key="smart-benefit-refresh-heading">Refresh the showcase faster</h2>
-        <p data-copy-key="smart-benefit-refresh-copy">Rotate SMART silver samples as tastes change, with less capital tied up in older gold designs.</p>
-      </article>
-      <article>
-        <h2 data-copy-key="smart-benefit-customisation-heading">Let customers personalise before you make it</h2>
-        <p data-copy-key="smart-benefit-customisation-copy">Confirm the size, weight, purity, and finish with the customer before production starts.</p>
-      </article>
+    <h1 id="smartOutcomesHeading" data-calculated-copy>How much capital could you free up?</h1>
+    <p class="intro smart-outcomes-intro" id="smartReplacementIntro" data-calculated-copy>Keep the same display weight. Replace selected gold stock with KARATS SMART silver.</p>
+    <div class="smart-replacement" data-calculated-copy>
+      <p class="intro" id="stockReductionContext"></p>
+      <div class="stock-reduction-toolbar" id="stockReductionToolbar" hidden>
+        <div class="stock-reduction-controls" id="stockReductionControls" hidden>
+          <label for="stockReductionPercent">Replace <input id="stockReductionPercent" type="number" min="0" max="100" step="1" value="20" inputmode="numeric" aria-label="Percentage of estimated dead inventory to replace"> % of <b id="stockReductionCurrentInventory">—</b></label>
+          <input id="stockReductionSlider" type="range" min="0" max="100" step="1" value="20" aria-label="Percentage of estimated dead inventory to replace">
+          <div class="stock-reduction-presets" id="stockReductionPresets" role="group" aria-label="Replacement percentages">
+            <button type="button" data-reduction="20" aria-pressed="true">20%</button><button type="button" data-reduction="30" aria-pressed="false">30%</button><button type="button" data-reduction="40" aria-pressed="false">40%</button>
+          </div>
+        </div>
+        <label class="stock-reduction-rate" for="stockReductionSmartRate">SMART rate ₹ <input id="stockReductionSmartRate" type="number" min="0" step="any" inputmode="decimal"> / g</label>
+      </div>
+      <section class="stock-reduction" id="stockReduction" aria-label="Gold and SMART silver display comparison" hidden>
+        <div class="stock-reduction-metrics">
+          <article>
+            <h2>Gold out</h2>
+            <strong id="stockReductionWeight">—</strong>
+            <small><b id="stockReductionValue">—</b> at the market gold rate</small>
+            <small><b id="stockReductionMakingLoss">—</b> estimated making charges lost</small>
+          </article>
+          <article>
+            <h2>SMART silver in</h2>
+            <strong id="stockReductionSmartWeight">—</strong>
+            <small id="stockReductionSmartCost">—</small>
+          </article>
+          <article class="stock-reduction-net" aria-live="polite">
+            <h2 id="stockReductionNetLabel">Estimated net cash freed</h2>
+            <strong id="stockReductionNet">—</strong>
+            <p>Market gold recovery less SMART silver cost</p>
+          </article>
+        </div>
+        <div class="stock-reduction-daily" aria-live="polite">
+          <strong>Estimated shortfall per working day</strong>
+          <span><b id="stockReductionCurrentShortfall">—</b> today</span>
+          <span aria-hidden="true">→</span>
+          <span><b id="stockReductionRemaining">—</b> after the switch</span>
+        </div>
+        <p class="stock-reduction-note" id="stockReductionNote"></p>
+        <div class="stock-reduction-budget">
+          <h2>How much silver could the full gold value buy?</h2>
+          <p><b id="stockReductionBudgetWeight">—</b> <span id="stockReductionBudgetNote"></span></p>
+        </div>
+      </section>
+      <section class="smart-addition" id="smartAddition" aria-labelledby="smartAdditionHeading" hidden>
+        <h2 id="smartAdditionHeading">Estimate the cost of adding SMART samples</h2>
+        <label for="smartAdditionGrams">Sample weight <input id="smartAdditionGrams" type="number" min="0" step="any" inputmode="decimal"> g</label>
+        <p aria-live="polite">Estimated SMART sample cost <strong id="smartAdditionCost">—</strong></p>
+      </section>
     </div>
-    <p class="smart-outcomes-question" data-copy-key="smart-outcomes-question">What could you free up by replacing part of your gold display with SMART silver?</p>
+    <p class="smart-outcomes-reassurance" data-copy-key="smart-retailer-design-choice">Customers can try the design and choose their preferred weight and purity.</p>
   </div>
 </div>
 
@@ -1381,50 +1458,6 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
 
   </div>
   <div class="pagetag"><span>02</span></div>
-</div>
-
-<div class="page stock-reduction-page" data-inserted-slide data-calculated-copy aria-labelledby="stockReductionHeading">
-  <div class="p1prob">
-    <div class="kicker-row"><div class="eyebrow">The Economics of Waiting</div><div class="rule"></div></div>
-    <div class="stock-reduction-heading">
-      <h1 id="stockReductionHeading">How much capital could you free with KARATS SMART?</h1>
-      <div class="stock-reduction-current"><span>Estimated dead inventory</span><strong id="stockReductionCurrentInventory">—</strong></div>
-    </div>
-    <p class="intro" id="stockReductionContext"></p>
-    <section class="stock-reduction" id="stockReduction" aria-label="Gold and SMART silver display comparison" hidden>
-      <div class="stock-reduction-controls">
-        <label for="stockReductionPercent">Replace <input id="stockReductionPercent" type="number" min="0" max="100" step="1" value="20" inputmode="numeric">% of dead inventory</label>
-        <input id="stockReductionSlider" type="range" min="0" max="100" step="1" value="20" aria-label="Percentage of estimated dead inventory to replace">
-        <div class="stock-reduction-presets" id="stockReductionPresets" role="group" aria-label="Replacement percentages">
-          <button type="button" data-reduction="20" aria-pressed="true">20%</button><button type="button" data-reduction="30" aria-pressed="false">30%</button><button type="button" data-reduction="40" aria-pressed="false">40%</button>
-        </div>
-      </div>
-      <div class="stock-reduction-metrics">
-        <article>
-          <h2>Gold display stock removed</h2>
-          <strong id="stockReductionWeight">—</strong>
-          <small id="stockReductionValue">—</small>
-        </article>
-        <article>
-          <h2>SMART silver the full gold value could buy</h2>
-          <strong id="stockReductionBudgetWeight">—</strong>
-          <small id="stockReductionBudgetNote"></small>
-          <label class="stock-reduction-rate" for="stockReductionSmartRate">All-in SMART rate ₹ <input id="stockReductionSmartRate" type="number" min="0" step="any" inputmode="decimal"> / g</label>
-          <div class="stock-reduction-same-weight"><small>Same-weight replacement <b id="stockReductionSmartWeight">—</b> costs <b id="stockReductionSmartCost">—</b></small></div>
-        </article>
-        <article class="stock-reduction-net" aria-live="polite">
-          <h2 id="stockReductionNetLabel">Estimated capital freed</h2>
-          <strong id="stockReductionNet">—</strong>
-          <p>After replacing only the same display weight in SMART silver</p>
-        </article>
-      </div>
-      <div class="stock-reduction-daily" aria-live="polite">
-        <span><b id="stockReductionImprovement">—</b> <span id="stockReductionDailyLabel">estimated improvement per working day</span></span>
-        <span><b id="stockReductionRemaining">—</b> estimated shortfall remaining per working day</span>
-      </div>
-      <p class="stock-reduction-note" id="stockReductionNote"></p>
-    </section>
-  </div>
 </div>
 
 <!-- ================= PAGE 3 : capital efficiency ================= -->
@@ -1773,6 +1806,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
   const stockReductionSlider=document.getElementById('stockReductionSlider');
   const stockReductionPercent=document.getElementById('stockReductionPercent');
   const stockReductionSmartRate=document.getElementById('stockReductionSmartRate');
+  const smartAdditionGrams=document.getElementById('smartAdditionGrams');
   const stockReductionPresets=document.querySelectorAll('#stockReductionPresets button');
   let stockReductionRateOverride=null;
   let waitRotationCardOrder='';
@@ -1919,7 +1953,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
   const formatSalesWeight=grams=>grams>=1000
     ?`${(grams/1000).toLocaleString('en-IN',{maximumFractionDigits:2})} kg`
     :`${grams.toLocaleString('en-IN',{maximumFractionDigits:1})} g`;
-  function renderActualSales({stockGrams,stockUnit,workingDays,costPerGram,smartCostPerGram,profitPerRotation,benchmark,breakEvenRotations,stockCapitalFormula}){
+  function renderActualSales({stockGrams,stockUnit,workingDays,costPerGram,marketGoldRate,smartCostPerGram,profitPerRotation,benchmark,breakEvenRotations,stockCapitalFormula}){
     const salesInput=document.getElementById('waitActualSales');
     const period=document.querySelector('#waitActualPeriod [aria-pressed="true"]').value;
     const unit=document.querySelector('#waitActualUnit [aria-pressed="true"]').value;
@@ -1999,12 +2033,10 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
       return weight>0&&weight<smallest?`<${smallest} ${stockUnit}`:`${weight.toLocaleString('en-IN',{maximumFractionDigits:stockPrecision})} ${stockUnit}`;
     };
     const stockTodayLabel=hasStock?stockWeight(stockGrams):'—';
-    const stockTargetLabel=`Stock level at your ${benchmarkLabel} target`;
     const stockTargetValue=hasTargetStock?stockWeight(targetStock):'—';
-    const stockGapLabel=stockGap>0?'Stock above target level':stockGap<0?'Room before falling to target':'Stock difference';
+    const stockGapLabel=stockGap>0?'Dead stock':stockGap<0?'Room before falling to target':'Stock difference';
     const stockGapValue=hasTargetStock?stockWeight(Math.abs(stockGap)):'—';
     setText('waitStockToday',stockTodayLabel);
-    setText('waitStockTargetLabel',stockTargetLabel);
     setText('waitStockAtTarget',stockTargetValue);
     setText('waitStockGapLabel',stockGapLabel);
     setText('waitStockTargetGap',stockGapValue);
@@ -2034,8 +2066,13 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
         if(document.body.classList.contains('presentation-deck'))showSlide(currentSlide);
       }
     }
-    setText('stockReturnHeading',decisionOutcome==='surplus'?'Your display stock is earning above target.':meetsTarget?'Your display stock meets your target.':'How much dead inventory are you holding for display?');
+    setText('stockReturnHeading',decisionOutcome==='surplus'?'Your display stock is earning above target.':meetsTarget?'Your display stock meets your target.':'How much dead stock are you holding for display?');
     const deadInventoryLabel=hasTargetStock?stockWeight(Math.max(0,stockGap)):'—';
+    setText('stockDecisionAverageStock',stockTodayLabel);
+    setText('stockDecisionWorkingStock',stockTargetValue);
+    const workingShare=hasTargetStock&&hasStock?Math.min(100,targetStock/stockGrams*100):null;
+    setText('stockDecisionWorkingShare',workingShare===null?'':`${formatWaitingPercentage(workingShare)} working stock`);
+    setText('stockDecisionDeadShare',workingShare===null?'':`${formatWaitingPercentage(100-workingShare)} dead stock`);
     setText('stockDecisionDeadInventory',deadInventoryLabel);
     setText('stockReductionCurrentInventory',deadInventoryLabel);
     const inventoryNote=!hasTargetStock?stockGuide
@@ -2043,46 +2080,58 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
       :`Your ${stockTodayLabel} of display stock is within the ${stockTargetValue} supported at your ${benchmarkLabel} target.`;
     setText('stockDecisionInventoryNote',inventoryNote);
     const excessCapitalLabel=stockGap>0?formatCurrency(stockGap*costPerGram):'';
-    setText('stockDecisionExcessCapital',excessCapitalLabel?`${excessCapitalLabel} tied up in display stock above target.`:'');
+    setText('stockDecisionExcessCapital',excessCapitalLabel?`${excessCapitalLabel} tied up in estimated dead stock → ${benchmarkLabel} annual return target`:'');
     document.getElementById('stockDecisionResult').dataset.outcome=decisionOutcome;
-    setText('stockDecisionDailyLabel',`Estimated ${decisionOutcome||'result'} per working day`);
+    setText('stockDecisionDailyLabel',decisionOutcome==='shortfall'?'Estimated shortfall on this stock':decisionOutcome==='surplus'?'Estimated surplus above target':'Estimated result against your target');
     setText('stockDecisionDaily',meetsTarget?formatCurrency(0):periodResult(12*workingDays));
+    setText('stockDecisionMonthly',meetsTarget?formatCurrency(0):periodResult(12));
+    setText('stockDecisionAnnual',meetsTarget?formatCurrency(0):periodResult(1));
     const decisionDailyNote=decisionOutcome==='shortfall'
-      ?`At today’s sales pace, the capital tied up in that excess display stock accounts for this gap against your ${benchmarkLabel} benchmark.`
-      :decisionOutcome==='surplus'?`At today’s sales pace, your display stock earns this much more per working day than your ${benchmarkLabel} benchmark.`
+      ?`${excessCapitalLabel} × ${benchmarkLabel} gives the annual gap. Divide by 12 months and ${workingDays} working days per month for the daily shortfall.`
+      :decisionOutcome==='surplus'?`At today’s sales pace, your display stock earns above your ${benchmarkLabel} benchmark.`
       :meetsTarget?`At today’s sales pace, your display stock earns your ${benchmarkLabel} target.`:'';
     setText('stockDecisionDailyNote',decisionDailyNote);
-    setText('stockDecisionDailyFormula',excessCapitalLabel?`${excessCapitalLabel} × ${benchmarkLabel} ÷ (12 months × ${workingDays} working days per month)`:'');
 
     const canReduceStock=decisionOutcome==='shortfall'&&stockGap>0;
+    const showSmartAddition=meetsTarget||decisionOutcome==='surplus';
+    const smartRate=stockReductionRateOverride??smartCostPerGram;
+    setText('smartOutcomesHeading',showSmartAddition?'Add more display choice with SMART silver':'How much capital could you free up?');
+    setText('smartReplacementIntro',showSmartAddition?'Try a new collection in SMART silver before buying gold.':'Keep the same display weight. Replace selected gold stock with KARATS SMART silver.');
     document.getElementById('stockReduction').hidden=!canReduceStock;
+    document.getElementById('smartAddition').hidden=!showSmartAddition;
+    document.getElementById('stockReductionToolbar').hidden=!canReduceStock&&!showSmartAddition;
+    document.getElementById('stockReductionControls').hidden=!canReduceStock;
+    setText('stockReductionCurrentShortfall',canReduceStock?periodResult(12*workingDays):'—');
+    if(document.activeElement!==stockReductionSmartRate)stockReductionSmartRate.value=String(smartRate);
     setText('stockReductionContext',canReduceStock
-      ?`Your current shortfall is ${periodResult(12*workingDays)} per working day.`
-      :hasTargetStock?'Your current display stock is within the level supported at your target.':stockGuide);
+      ?''
+      :showSmartAddition?'Your current display stock meets or exceeds your target. Choose a sample weight to price a new collection in SMART silver.':stockGuide);
+    if(showSmartAddition){
+      const sampleCost=smartAdditionGrams.valueAsNumber*smartRate;
+      setText('smartAdditionCost',smartAdditionGrams.validity.valid&&Number.isFinite(sampleCost)?formatCurrency(sampleCost):'—');
+    }
     if(canReduceStock){
       const reduction=stockReductionSlider.valueAsNumber/100;
       const weight=stockGap*reduction;
-      const smartRate=stockReductionRateOverride??smartCostPerGram;
-      const goldValue=weight*costPerGram;
+      const goldValue=weight*marketGoldRate;
+      const makingLoss=weight*Math.max(0,costPerGram-marketGoldRate);
       const smartCost=weight*smartRate;
       const netCapital=goldValue-smartCost;
       const replacementWeight=formatSalesWeight(weight);
       const fullBudgetWeight=smartRate>0?goldValue/smartRate:NaN;
       const dailyShortfall=-annualDifference/(12*workingDays);
       const dailyImprovement=netCapital*benchmark/100/(12*workingDays);
-      if(document.activeElement!==stockReductionSmartRate)stockReductionSmartRate.value=String(smartRate);
       setText('stockReductionWeight',replacementWeight);
       setText('stockReductionValue',formatCurrency(goldValue));
+      setText('stockReductionMakingLoss',formatCurrency(makingLoss));
       setText('stockReductionBudgetWeight',Number.isFinite(fullBudgetWeight)?formatSalesWeight(fullBudgetWeight):'—');
-      setText('stockReductionBudgetNote',smartRate>0?'If you use the full estimated value of the gold removed.':'Enter a SMART rate above ₹0 to estimate the full-budget weight.');
+      setText('stockReductionBudgetNote',smartRate>0?'If you use the full estimated market recovery for the gold removed.':'Enter a SMART rate above ₹0 to estimate the full-budget weight.');
       setText('stockReductionSmartWeight',replacementWeight);
       setText('stockReductionSmartCost',formatCurrency(smartCost));
-      setText('stockReductionNetLabel',netCapital<0?'Estimated additional capital needed':'Estimated capital freed');
+      setText('stockReductionNetLabel',netCapital<0?'Estimated extra cash needed':'Estimated net cash freed');
       setText('stockReductionNet',formatCurrency(Math.abs(netCapital)));
-      setText('stockReductionImprovement',formatCurrency(Math.abs(dailyImprovement)));
-      setText('stockReductionDailyLabel',dailyImprovement<0?'estimated increase in shortfall per working day':'estimated improvement per working day');
       setText('stockReductionRemaining',formatCurrency(Math.max(0,dailyShortfall-dailyImprovement)));
-      setText('stockReductionNote','The daily estimate uses the same-weight replacement and assumes your sales pace and margin hold steady. Cash recovered depends on what you receive for the gold.');
+      setText('stockReductionNote','Gold recovery uses the entered market rate before deductions. The daily estimate assumes sales and margin hold steady.');
     }
 
     setText('waitBenchmarkEarningsLabel',`What the same capital could earn at ${benchmark.toLocaleString('en-IN')}%`);
@@ -2136,6 +2185,15 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     const formatGap=grams=>grams>0&&grams<0.05?'<0.1 g':formatSalesWeight(grams);
     const gap=monthlyGap>1e-7?monthlyGap:0;
     const primaryGap=gap*12/periodsPerYear[period];
+    const showStockOptions=canReduceStock&&hasGap&&targetStock>0;
+    document.getElementById('stockTargetOptions').hidden=!showStockOptions;
+    if(showStockOptions){
+      const salesTarget=monthlyTarget*12/periodsPerYear[period];
+      setText('stockSalesIncrease',`Sell ${formatGap(primaryGap)} more per ${salesPeriodLabel}`);
+      setText('stockSalesChange',`From ${formatGap(enteredGrams)} to ${formatGap(salesTarget)} with the same stock`);
+      setText('stockDisplayDecrease',`Reduce display stock by ${stockGapValue}`);
+      setText('stockDisplayChange',`From ${stockTodayLabel} to ${stockTargetValue} at today’s sales pace`);
+    }
     const secondaryGap=period==='daily'?gap:gap/workingDays;
     const currentPace=`You sell ${formatGap(monthlyGrams/workingDays)} per working day.`;
     setText('waitSalesPace',!canCompare?'':hasGap
@@ -2228,6 +2286,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
       values.waitBreakEven=breakEvenRotations!=null?Number(breakEvenRotations).toFixed(2).replace(/\.?0+$/,''):'—';
       values.waitWhole=whole!=null?String(whole):'—';
       const stockUnit=waitStockUnit.querySelector('[aria-pressed="true"]').value;
+      document.getElementById('waitStockBasis').textContent=stockUnit;
       const stockGrams=Math.max(0,waitStock.valueAsNumber||0)*(stockUnit==='kg'?1000:1);
       {
         const answer=document.getElementById('waitTargetCount'),pace=document.getElementById('waitTargetPace');
@@ -2294,7 +2353,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
           setWaitCalculation(waitCalculations.sales,[message]);
         }
         renderActualSales({
-          stockGrams,stockUnit,workingDays:days,costPerGram:tradCostPerGram,smartCostPerGram:Number(v.silverCost)+Number(v.silverMakingCharges),
+          stockGrams,stockUnit,workingDays:days,costPerGram:tradCostPerGram,marketGoldRate:Number(v.goldPrice),smartCostPerGram:Number(v.silverCost)+Number(v.silverMakingCharges),
           profitPerRotation:hasProfit?tradRoi:NaN,benchmark,breakEvenRotations,stockCapitalFormula
         });
       }
@@ -2541,6 +2600,7 @@ body.presentation-deck .page{box-shadow:0 0 0 1px #d9c9ff}
     applyCalculatorValues(latestCalculatorValues);
   });
   stockReductionSmartRate.addEventListener('blur',()=>applyCalculatorValues(latestCalculatorValues));
+  smartAdditionGrams.addEventListener('input',()=>applyCalculatorValues(latestCalculatorValues));
   document.querySelectorAll('#waitActualUnit button,#waitActualPeriod button').forEach(button=>{
     button.addEventListener('click',()=>{
       if(button.getAttribute('aria-pressed')==='true')return;
